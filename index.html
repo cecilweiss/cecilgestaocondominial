@@ -1025,5 +1025,68 @@
             }
         });
     </script>
+
+<!-- CECIL GESTÃO CONDOMINIAL: PORTAL PRIVADO -->
+<style>
+#cg-access{position:fixed;left:20px;bottom:20px;z-index:80;background:#0B1F3A;color:#E2C275;border:1px solid #C5A059;border-radius:12px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #0003}
+#cg-modal{position:fixed;inset:0;z-index:100;background:#071426eF;display:none;overflow:auto;padding:24px}
+#cg-modal.open{display:block}#cg-panel{max-width:1050px;margin:3vh auto;background:#fff;color:#0B1F3A;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0005}
+.cg-input{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;margin:5px 0 12px;color:#0f172a}
+.cg-btn{background:#0B1F3A;color:#fff;padding:10px 15px;border-radius:9px;font-weight:600}.cg-gold{background:#C5A059;color:#071426}
+.cg-card{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:10px 0}.cg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cg-tab{padding:8px 12px;border-bottom:2px solid transparent}.cg-tab.active{border-color:#C5A059;font-weight:700}
+@media(max-width:600px){#cg-panel{padding:16px;margin:0 auto}#cg-modal{padding:10px}}
+</style>
+<button id="cg-access" type="button">Área administrativa / Morador</button>
+<div id="cg-modal" aria-modal="true" role="dialog" aria-labelledby="cg-title">
+ <div id="cg-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="color:#A3803E;font-size:12px;font-weight:700;letter-spacing:.15em">CECIL GESTÃO CONDOMINIAL</div><h2 id="cg-title" style="font-size:26px;font-weight:800">Acesso ao sistema</h2></div><button id="cg-close" class="cg-btn" type="button">Fechar ✕</button></div>
+  <div id="cg-login" class="cg-card" style="max-width:480px;margin:24px auto">
+   <p style="margin-bottom:12px">Entre com seu e-mail e senha cadastrados.</p>
+   <label for="cg-email">E-mail</label><input class="cg-input" id="cg-email" type="email" autocomplete="username" required>
+   <label for="cg-password">Senha</label><input class="cg-input" id="cg-password" type="password" autocomplete="current-password" required>
+   <button id="cg-login-btn" class="cg-btn cg-gold" type="button">Entrar</button>
+   <p id="cg-login-msg" role="status" style="margin-top:12px;color:#b91c1c"></p>
+  </div>
+  <div id="cg-app" hidden>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p id="cg-welcome"></p><button id="cg-logout" class="cg-btn" type="button">Sair</button></div>
+   <div id="cg-admin" hidden>
+    <div class="cg-grid">
+     <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Novo condomínio</h3><label>Nome</label><input id="cg-condo-name" class="cg-input" placeholder="Condomínio São Paulo"><label>Endereço</label><input id="cg-condo-address" class="cg-input" placeholder="Endereço completo"><label>Quantidade de unidades</label><input id="cg-condo-units" class="cg-input" type="number" min="1"><button id="cg-create-condo" class="cg-btn cg-gold" type="button">Cadastrar condomínio</button></section>
+     <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Cadastrar morador</h3><label>Condomínio</label><select id="cg-res-condo" class="cg-input"></select><label>Nome completo</label><input id="cg-res-name" class="cg-input"><label>Unidade / apartamento</label><input id="cg-res-unit" class="cg-input"><label>E-mail de acesso</label><input id="cg-res-email" class="cg-input" type="email"><label>Senha inicial</label><input id="cg-res-pass" class="cg-input" type="password" minlength="6"><button id="cg-create-resident" class="cg-btn cg-gold" type="button">Criar acesso do morador</button></section>
+    </div>
+    <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Condomínios cadastrados</h3><div id="cg-condo-list">Carregando...</div></section>
+    <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Publicar documento para moradores</h3><div class="cg-grid"><div><label>Condomínio</label><select id="cg-doc-condo" class="cg-input"></select></div><div><label>Título</label><input id="cg-doc-title" class="cg-input" placeholder="Ata de assembleia"></div><div><label>Link do documento (PDF/Drive)</label><input id="cg-doc-url" class="cg-input" type="url" placeholder="https://..."></div></div><button id="cg-create-doc" class="cg-btn cg-gold" type="button">Publicar documento</button></section>
+    <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Lançamento financeiro (controle básico)</h3><div class="cg-grid"><div><label>Condomínio</label><select id="cg-fin-condo" class="cg-input"></select></div><div><label>Tipo</label><select id="cg-fin-type" class="cg-input"><option value="despesa">Conta a pagar</option><option value="receita">Conta a receber</option></select></div><div><label>Descrição</label><input id="cg-fin-desc" class="cg-input"></div><div><label>Valor (R$)</label><input id="cg-fin-value" class="cg-input" type="number" min="0.01" step="0.01"></div><div><label>Vencimento</label><input id="cg-fin-date" class="cg-input" type="date"></div></div><button id="cg-create-fin" class="cg-btn cg-gold" type="button">Salvar lançamento</button></section>
+   </div>
+   <div id="cg-resident" hidden><section class="cg-card"><h3 style="font-weight:800;font-size:20px">Documentos do condomínio</h3><div id="cg-res-docs">Carregando...</div></section><section class="cg-card"><h3 style="font-weight:800;font-size:18px">Meus dados de acesso</h3><p id="cg-res-info"></p></section></div>
+   <p id="cg-app-msg" role="status" style="margin-top:12px;color:#166534"></p>
+  </div>
+ </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBKtyx-bWJkqnX9p5qoBFAv5JyG-dclGmk",authDomain:"cecil-gestao.firebaseapp.com",projectId:"cecil-gestao",storageBucket:"cecil-gestao.firebasestorage.app",messagingSenderId:"813729036974",appId:"1:813729036974:web:a5a8e2819030e374c38b3f",measurementId:"G-SCG98NJ4KS"};
+const ADMIN_EMAIL="cecilgestaocondominial@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id), modal=$("cg-modal");
+const msg=(s,err=false)=>{ $("cg-app-msg").textContent=s;$("cg-app-msg").style.color=err?"#b91c1c":"#166534"; };
+$("cg-access").addEventListener("click",()=>modal.classList.add("open"));
+$("cg-close").addEventListener("click",()=>modal.classList.remove("open"));
+$("cg-login-btn").addEventListener("click",async()=>{ $("cg-login-msg").textContent="";try{await signInWithEmailAndPassword(auth,$("cg-email").value.trim(),$("cg-password").value);$("cg-password").value="";}catch(e){$("cg-login-msg").textContent=humanError(e);}});
+$("cg-logout").addEventListener("click",()=>signOut(auth));
+function humanError(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/too-many-requests":"Muitas tentativas. Aguarde e tente novamente.","auth/network-request-failed":"Falha de conexão. Verifique a internet."};return m[e.code]||"Não foi possível concluir. "+(e.message||"");}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadCondos(){const snap=await getDocs(collection(db,"condominios"));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));const opts=rows.map(c=>'<option value="'+safe(c.id)+'">'+safe(c.nome)+'</option>').join("");["cg-res-condo","cg-doc-condo","cg-fin-condo"].forEach(id=>$(id).innerHTML=opts||'<option value="">Cadastre um condomínio primeiro</option>');$("cg-condo-list").innerHTML=rows.length?rows.map(c=>'<div style="padding:9px;border-bottom:1px solid #e2e8f0"><b>'+safe(c.nome)+'</b> — '+safe(c.endereco||"Endereço não informado")+' — '+safe(c.unidades||"")+' unidades</div>').join(""):"Nenhum condomínio cadastrado.";return rows;}
+async function loadResidentDocs(condoId){const q=query(collection(db,"documentos"),where("condominioId","==",condoId),where("visibilidade","==","moradores"));const snap=await getDocs(q);$("cg-res-docs").innerHTML=snap.empty?"Nenhum documento publicado.":snap.docs.map(d=>{const x=d.data();return '<p style="padding:9px;border-bottom:1px solid #e2e8f0"><a target="_blank" rel="noopener noreferrer" href="'+safe(x.url)+'" style="color:#9a762f;text-decoration:underline;font-weight:700">'+safe(x.titulo)+'</a></p>';}).join("");}
+onAuthStateChanged(auth,async user=>{if(!user){$("cg-login").hidden=false;$("cg-app").hidden=true;return;}$("cg-login").hidden=true;$("cg-app").hidden=false;const isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;$("cg-welcome").textContent="Conectado: "+user.email+ (isAdmin?" — Administrador Geral / Síndico Profissional":"");$("cg-admin").hidden=!isAdmin;$("cg-resident").hidden=isAdmin;try{if(isAdmin){await loadCondos();}else{const p=await getDoc(doc(db,"usuarios",user.uid));if(!p.exists())throw new Error("Seu acesso ainda não foi vinculado a um condomínio. Entre em contato com a administração.");const u=p.data();$("cg-res-info").textContent=(u.nome||"Morador")+" — Unidade "+(u.unidade||"não informada");await loadResidentDocs(u.condominioId);}}catch(e){msg(humanError(e),true);}});
+$("cg-create-condo").addEventListener("click",async()=>{try{const nome=$("cg-condo-name").value.trim();if(!nome)throw new Error("Informe o nome do condomínio.");const ref=await addDoc(collection(db,"condominios"),{nome,endereco:$("cg-condo-address").value.trim(),unidades:Number($("cg-condo-units").value)||0,ativo:true,criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-condo-name").value="";$("cg-condo-address").value="";$("cg-condo-units").value="";await loadCondos();msg("Condomínio cadastrado: "+nome+" ("+ref.id+").");}catch(e){msg(humanError(e),true);}});
+$("cg-create-resident").addEventListener("click",async()=>{try{const email=$("cg-res-email").value.trim(),password=$("cg-res-pass").value,condominioId=$("cg-res-condo").value,nome=$("cg-res-name").value.trim();if(!email||password.length<6||!condominioId||!nome)throw new Error("Preencha nome, condomínio, e-mail e senha com pelo menos 6 caracteres.");const response=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+firebaseConfig.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,returnSecureToken:false})});const result=await response.json();if(!response.ok)throw new Error(result.error?.message||"Não foi possível criar o usuário.");await setDoc(doc(db,"usuarios",result.localId),{nome,email,unidade:$("cg-res-unit").value.trim(),condominioId,perfil:"morador",ativo:true,criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-res-name").value="";$("cg-res-unit").value="";$("cg-res-email").value="";$("cg-res-pass").value="";msg("Acesso criado para "+nome+". Entregue a senha inicial ao morador por canal privado.");}catch(e){msg(humanError(e),true);}});
+$("cg-create-doc").addEventListener("click",async()=>{try{const condominioId=$("cg-doc-condo").value,titulo=$("cg-doc-title").value.trim(),url=$("cg-doc-url").value.trim();if(!condominioId||!titulo||!/^https:\/\//i.test(url))throw new Error("Informe condomínio, título e um link HTTPS válido.");await addDoc(collection(db,"documentos"),{condominioId,titulo,url,visibilidade:"moradores",criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-doc-title").value="";$("cg-doc-url").value="";msg("Documento publicado para os moradores.");}catch(e){msg(humanError(e),true);}});
+$("cg-create-fin").addEventListener("click",async()=>{try{const condominioId=$("cg-fin-condo").value,descricao=$("cg-fin-desc").value.trim(),valor=Number($("cg-fin-value").value),vencimento=$("cg-fin-date").value,tipo=$("cg-fin-type").value;if(!condominioId||!descricao||!(valor>0)||!vencimento)throw new Error("Preencha todos os dados do lançamento.");await addDoc(collection(db,"lancamentos"),{condominioId,descricao,valor,tipo,vencimento,status:"aberto",criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-fin-desc").value="";$("cg-fin-value").value="";$("cg-fin-date").value="";msg("Lançamento financeiro salvo.");}catch(e){msg(humanError(e),true);}});
+</script>
+
 </body>
 </html>
