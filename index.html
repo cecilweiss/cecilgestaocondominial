@@ -1,12 +1,13 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cecil — Gestão Condominial. Cecil Weiss, Síndico Profissional em Jacareí e Região (SP). Manutenção técnica preventiva, protocolos rigorosos de segurança e transparência financeira.">
+    <meta name="description" content="Cecil — Gestão Condominial. Síndico Profissional em Jacareí e Região (SP). Gestão transparente, organização financeira, segurança e manutenção preventiva.">
     <title>Cecil — Gestão Condominial | Síndico Profissional em Jacareí e Região</title>
 
-    <!-- Google Fonts: Playfair Display (títulos executivos) e Inter (textos limpos) -->
+    <!-- Google Fonts: Playfair Display e Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -40,20 +41,14 @@
     </script>
 
     <style>
-        /* Fundo executivo da seção Hero com imagem banner.jpg + overlay elegante e fallback gradiente */
         .hero-bg {
             background-color: #0B1F3A;
             background-image:
-                linear-gradient(115deg, rgba(7, 20, 38, 0.94) 0%, rgba(11, 31, 58, 0.86) 52%, rgba(19, 45, 82, 0.65) 100%),
-                url('banner.jpg'),
-                radial-gradient(circle at 82% 20%, rgba(197, 160, 89, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 82% 20%, rgba(197, 160, 89, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(19, 45, 82, 0.75) 0%, transparent 50%),
                 linear-gradient(135deg, #071426 0%, #0B1F3A 55%, #132D52 100%);
-            background-size: cover;
-            background-position: center right;
-            background-repeat: no-repeat;
         }
 
-        /* Botão dourado metálico */
         .btn-gold {
             background: linear-gradient(135deg, #C5A059 0%, #D4B46E 50%, #C5A059 100%);
             background-size: 200% auto;
@@ -65,7 +60,6 @@
             box-shadow: 0 10px 24px -6px rgba(197, 160, 89, 0.45);
         }
 
-        /* Animação suave ao rolar a página */
         .reveal {
             opacity: 0;
             transform: translateY(16px);
@@ -85,7 +79,6 @@
     <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-navy/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Logotipo com logo.png e fallback SVG automático -->
                 <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
                     <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
                         <img
@@ -94,7 +87,6 @@
                             class="w-12 h-12 object-contain transition-transform duration-300 group-hover:scale-105"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
                         >
-                        <!-- Escudo SVG Executivo (Fallback automático caso logo.png não exista) -->
                         <svg style="display:none;" class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Cecil Gestão Condominial">
                             <defs>
                                 <linearGradient id="goldShieldNav" x1="0" y1="0" x2="100" y2="116" gradientUnits="userSpaceOnUse">
@@ -135,7 +127,7 @@
                     <a href="#contato" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Contato</a>
                     <a href="painel.html" class="btn-gold text-navy-dark font-bold text-sm px-5 py-2.5 rounded-xl shadow-md inline-flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
                         Portal do Condomínio
                     </a>
@@ -172,17 +164,17 @@
 
     <main>
         <!-- ===================================================================== -->
-        <!-- 2. HERO SECTION (ALTO IMPACTO PARA CAPTAÇÃO DE CONDOMÍNIOS)           -->
+        <!-- 2. HERO SECTION                                                       -->
         <!-- ===================================================================== -->
         <section id="inicio" class="hero-bg relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
             <div class="absolute inset-0 pointer-events-none">
-                <div class="absolute top-0 right-0 w-1/2 h-full border-l border-gold/15 transform skew-x-12 translate-x-28 hidden lg:block"></div>
-                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
+                <div class="absolute top-0 right-0 w-1/2 h-full border-l border-gold/10 transform skew-x-12 translate-x-28 hidden lg:block"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"></div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-light/90 border border-gold/45 text-gold-light text-xs sm:text-sm font-medium tracking-wide mb-6 shadow-sm">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-light/90 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium tracking-wide mb-6">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                         Cecil Weiss &bull; Síndico Profissional &bull; Jacareí e Região — SP
                     </div>
@@ -203,11 +195,11 @@
                             </svg>
                         </a>
 
-                        <a href="painel.html" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm sm:text-base font-semibold text-gold-light bg-navy-light/85 border border-gold/50 hover:bg-navy-light hover:border-gold transition-all shadow-md">
-                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        <a href="painel.html" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm sm:text-base font-semibold text-gold-light bg-navy-light/80 border border-gold/50 hover:bg-navy-light hover:border-gold transition-all shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                             </svg>
-                            Acessar Portal (Morador / Conselho / Admin)
+                            Acessar Portal do Condomínio
                         </a>
                     </div>
                 </div>
@@ -215,7 +207,7 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 3. ÁREAS DE ATUAÇÃO (3 CARDS EXECUTIVOS)                              -->
+        <!-- 3. ÁREAS DE ATUAÇÃO                                                   -->
         <!-- ===================================================================== -->
         <section id="atuacao" class="py-20 sm:py-24 bg-surface">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -229,7 +221,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Card 1: Engenharia e Manutenção Predial -->
                     <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col">
                         <div class="w-14 h-14 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-sm">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -242,7 +233,6 @@
                         </p>
                     </article>
 
-                    <!-- Card 2: Segurança, Portaria e Convivência -->
                     <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col" style="transition-delay: 80ms;">
                         <div class="w-14 h-14 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-sm">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -255,7 +245,6 @@
                         </p>
                     </article>
 
-                    <!-- Card 3: Gestão Administrativa e Financeira -->
                     <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col" style="transition-delay: 160ms;">
                         <div class="w-14 h-14 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-sm">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -301,7 +290,6 @@
                         </blockquote>
                     </div>
 
-                    <!-- Linha do Tempo Vertical (4 Marcos da Carreira) -->
                     <div class="lg:col-span-6 reveal">
                         <div class="bg-navy rounded-2xl p-6 sm:p-8 lg:p-10 text-white shadow-xl relative overflow-hidden">
                             <div class="absolute top-0 right-0 w-44 h-44 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -352,7 +340,7 @@
                     </div>
                 </div>
 
-                <!-- Metodologia de Gestão (4 Etapas) -->
+                <!-- Metodologia de Gestão -->
                 <div class="mt-20 pt-16 border-t border-slate-200/80 reveal">
                     <div class="text-center max-w-2xl mx-auto mb-12">
                         <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Como Trabalhamos</span>
@@ -471,7 +459,50 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 6. CONTATO / SOLICITAR PROPOSTA (NOVOS CONDOMÍNIOS)                   -->
+        <!-- 6. PORTAL DO CONDOMÍNIO (CONECTADO AO PAINEL.HTML)                    -->
+        <!-- ===================================================================== -->
+        <section id="area-morador" class="py-20 sm:py-24 bg-white border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal bg-surface rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-md">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7">
+                            <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Acesso Restrito</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">Portal do Condomínio</h2>
+                            <div class="w-16 h-1 bg-gold rounded-full mb-5"></div>
+                            <p class="text-slate-600 text-base leading-relaxed mb-6">
+                                Ambiente digital exclusivo para <strong>Moradores</strong>, <strong>Conselheiros / Subsíndicos</strong>, <strong>Assessoria Jurídica</strong> e <strong>Administração</strong> consultarem documentos oficiais, atas, regimento interno, fornecedores e atendimento direto.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row flex-wrap gap-3.5">
+                                <a href="painel.html" class="btn-gold inline-flex items-center justify-center gap-2 text-navy-dark font-bold px-7 py-4 rounded-xl text-sm shadow-md">
+                                    Entrar no Portal
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                    </svg>
+                                </a>
+                                <a href="painel.html?tab=register" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors shadow-sm">
+                                    Solicitar Acesso
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold-dark mb-1">Moradores</div>
+                                <p class="text-sm text-slate-600">Atas Condominiais, Regimento Interno, Convenção e WhatsApp direto com o síndico.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white border border-slate-200">
+                                <div class="text-xs font-bold uppercase tracking-wider text-gold-dark mb-1">Conselho &amp; Jurídico</div>
+                                <p class="text-sm text-slate-600">Pasta completa com prestação de contas, contratos, obras e cadastro de fornecedores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 7. CONTATO / SOLICITAR PROPOSTA (NOVOS CONDOMÍNIOS)                   -->
         <!-- ===================================================================== -->
         <section id="contato" class="py-20 sm:py-24 bg-navy text-white relative overflow-hidden">
             <div class="absolute inset-0 pointer-events-none">
@@ -481,7 +512,6 @@
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <!-- Informações Diretas -->
                     <div class="lg:col-span-5 reveal">
                         <span class="text-gold-light font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Novos Condomínios</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Solicitar Proposta</h2>
@@ -530,7 +560,6 @@
                         </div>
                     </div>
 
-                    <!-- Formulário de Proposta -->
                     <div class="lg:col-span-7 reveal bg-white text-navy rounded-2xl p-6 sm:p-8 shadow-2xl">
                         <h3 class="font-serif text-2xl font-bold text-navy mb-2">Envie os dados do seu condomínio</h3>
                         <p class="text-sm text-slate-600 mb-6">Preencha abaixo e escolha enviar a solicitação pelo WhatsApp ou por E-mail.</p>
@@ -579,7 +608,7 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- 7. RODAPÉ (FOOTER)                                                    -->
+    <!-- 8. RODAPÉ (FOOTER)                                                    -->
     <!-- ===================================================================== -->
     <footer class="bg-navy-dark text-slate-400 border-t border-gold/20 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -594,6 +623,7 @@
                     <a href="#atuacao" class="hover:text-gold-light transition-colors">Áreas de Atuação</a>
                     <a href="#trajetoria" class="hover:text-gold-light transition-colors">Trajetória</a>
                     <a href="#juridico" class="hover:text-gold-light transition-colors">Jurídico</a>
+                    <a href="painel.html" class="hover:text-gold-light transition-colors">Portal do Condomínio</a>
                     <a href="#contato" class="hover:text-gold-light transition-colors">Contato</a>
                 </div>
             </div>
@@ -601,15 +631,13 @@
             <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <div>&copy; <span id="current-year">2026</span> Cecil — Gestão Condominial. Todos os direitos reservados.</div>
                 <a href="painel.html" class="text-slate-500 hover:text-gold-light transition-colors">
-                    Área Restrita / Painel Administrativo
+                    Portal Restrito &amp; Painel Administrativo
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) — SUBSTITUI ALERT()                     -->
-    <!-- ===================================================================== -->
+    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-navy text-white border border-gold/60 rounded-xl shadow-2xl px-5 py-3.5 flex items-center gap-3">
             <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
@@ -617,58 +645,48 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- SCRIPTS DA APLICAÇÃO                                                  -->
-    <!-- ===================================================================== -->
     <script>
-        // Contatos oficiais da Cecil — Gestão Condominial
         const CONTATO_OFICIAL = {
-            whatsappNumero: '5512991782403',
-            email: 'cecilgestaocondominial@gmail.com'
+            whatsappNumero: "5512991782403",
+            email: "cecilgestaocondominial@gmail.com"
         };
 
-        // =====================================================================
-        // UTILITÁRIO DE NOTIFICAÇÃO (TOAST)
-        // =====================================================================
         let toastTimer = null;
-        function showToast(mensagem, tipo = 'info') {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            const toastDot = document.getElementById('toast-dot');
+        function showToast(mensagem, tipo = "info") {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toast-message");
+            const toastDot = document.getElementById("toast-dot");
             if (!toast || !toastMessage) return;
 
             toastMessage.textContent = mensagem;
-            toastDot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
-                tipo === 'error' ? 'bg-red-400' :
-                tipo === 'success' ? 'bg-emerald-400' : 'bg-gold'
+            toastDot.className = "w-2.5 h-2.5 rounded-full shrink-0 " + (
+                tipo === "error" ? "bg-red-400" :
+                tipo === "success" ? "bg-emerald-400" : "bg-gold"
             );
 
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
 
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3800);
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 4200);
         }
 
-        // =====================================================================
-        // FORMULÁRIO DE SOLICITAÇÃO DE PROPOSTA (NOVOS CONDOMÍNIOS)
-        // =====================================================================
         function validarEEnviarProposta(canal) {
-            const nome = document.getElementById('prop-nome').value.trim();
-            const condo = document.getElementById('prop-condo').value.trim();
-            const unidades = document.getElementById('prop-unidades').value.trim() || 'Não informado';
-            const cidade = document.getElementById('prop-cidade').value.trim() || 'Jacareí - SP';
-            const mensagem = document.getElementById('prop-mensagem').value.trim();
+            const nome = document.getElementById("prop-nome").value.trim();
+            const condo = document.getElementById("prop-condo").value.trim();
+            const unidades = document.getElementById("prop-unidades").value.trim() || "Não informado";
+            const cidade = document.getElementById("prop-cidade").value.trim() || "Jacareí - SP";
+            const mensagem = document.getElementById("prop-mensagem").value.trim();
 
             if (!nome || !condo || !mensagem) {
-                showToast('Por favor, informe seu nome, o nome do condomínio e a mensagem.', 'error');
+                showToast("Por favor, informe seu nome, o nome do condomínio e a mensagem.", "error");
                 return;
             }
 
-            if (canal === 'whatsapp') {
+            if (canal === "whatsapp") {
                 const texto =
                     `*Solicitação de Proposta — Síndico Profissional*\n` +
                     `*Nome:* ${nome}\n` +
@@ -676,8 +694,7 @@
                     `*Unidades:* ${unidades}\n` +
                     `*Cidade:* ${cidade}\n\n` +
                     `*Detalhes:*\n${mensagem}`;
-                window.open(`https://wa.me/${CONTATO_OFICIAL.whatsappNumero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
-                showToast('Abrindo WhatsApp com os dados da sua proposta...', 'success');
+                window.open(`https://wa.me/${CONTATO_OFICIAL.whatsappNumero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
             } else {
                 const subject = `Solicitação de Proposta — ${condo} (${cidade})`;
                 const body =
@@ -687,61 +704,1679 @@
                     `Cidade: ${cidade}\n\n` +
                     `Detalhes:\n${mensagem}`;
                 window.location.href = `mailto:${CONTATO_OFICIAL.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-                showToast('Abrindo seu aplicativo de e-mail...', 'success');
+            }
+        }
+
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+        document.getElementById("btn-prop-whatsapp")?.addEventListener("click", () => validarEEnviarProposta("whatsapp"));
+        document.getElementById("btn-prop-email")?.addEventListener("click", () => validarEEnviarProposta("email"));
+
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const iconOpen = document.getElementById("icon-open");
+        const iconClose = document.getElementById("icon-close");
+
+        menuBtn?.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            iconOpen.classList.toggle("hidden", !isHidden);
+            iconClose.classList.toggle("hidden", isHidden);
+            menuBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+
+        document.querySelectorAll(".mobile-link").forEach((link) => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                iconOpen.classList.remove("hidden");
+                iconClose.classList.add("hidden");
+                menuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        const reveals = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach((el) => observer.observe(el));
+        } else {
+            reveals.forEach((el) => el.classList.add("visible"));
+        }
+    </script>
+</body>
+</html>
+```
+
+---
+
+### 2. Arquivo `painel.html` corrigido
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Restrito e Painel Administrativo — Cecil Gestão Condominial. Acesso exclusivo para síndico, assessoria jurídica, conselheiros e moradores.">
+    <title>Portal do Condomínio | Cecil — Gestão Condominial</title>
+
+    <!-- Google Fonts: Playfair Display e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0B1F3A',
+                            dark: '#071426',
+                            light: '#132D52'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#D4B46E',
+                            dark: '#A3803E'
+                        },
+                        surface: '#F8F9FA'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .btn-gold {
+            background: linear-gradient(135deg, #C5A059 0%, #D4B46E 50%, #C5A059 100%);
+            background-size: 200% auto;
+            transition: background-position 0.35s ease, transform 0.2s ease, box-shadow 0.25s ease;
+        }
+        .btn-gold:hover:not(:disabled) {
+            background-position: right center;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -6px rgba(197, 160, 89, 0.45);
+        }
+        .btn-gold:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .tab-active {
+            background-color: #0B1F3A;
+            color: #D4B46E;
+            border-color: #C5A059;
+        }
+    </style>
+</head>
+<body class="font-sans text-[#1E293B] bg-surface min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-navy overflow-x-hidden">
+
+    <!-- ===================================================================== -->
+    <!-- CABEÇALHO DO PORTAL                                                   -->
+    <!-- ===================================================================== -->
+    <header class="bg-navy text-white border-b border-gold/30 shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <a href="index.html" class="flex items-center gap-3 group focus:outline-none min-w-0">
+                    <div class="relative w-11 h-11 shrink-0 flex items-center justify-center">
+                        <img
+                            src="logo.png"
+                            alt="Cecil Gestão Condominial"
+                            class="w-11 h-11 object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                        >
+                        <svg style="display:none;" class="w-11 h-11 shrink-0" viewBox="0 0 100 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Cecil Gestão Condominial">
+                            <defs>
+                                <linearGradient id="goldShieldPortal" x1="0" y1="0" x2="100" y2="116" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#D4B46E"/>
+                                    <stop offset="50%" stop-color="#C5A059"/>
+                                    <stop offset="100%" stop-color="#A3803E"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 4L92 18V56C92 83 73 102 50 112C27 102 8 83 8 56V18L50 4Z" fill="#0B1F3A" stroke="url(#goldShieldPortal)" stroke-width="4"/>
+                            <path d="M50 14L82 25V55C82 77 67 92 50 100C33 92 18 77 18 55V25L50 14Z" fill="#132D52" stroke="#D4B46E" stroke-width="1.6"/>
+                            <text x="50" y="34" text-anchor="middle" fill="#D4B46E" font-family="Georgia, serif" font-weight="bold" font-size="13" letter-spacing="1.5">CECIL</text>
+                            <path d="M31 82V46L48 40V82H31Z" fill="url(#goldShieldPortal)"/>
+                            <rect x="35" y="49" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="35" y="56" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="35" y="63" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="35" y="70" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <path d="M52 82V54L69 49V82H52Z" fill="#D4B46E"/>
+                            <rect x="56" y="57" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="62" y="57" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="56" y="64" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="62" y="64" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="56" y="71" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="62" y="71" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight truncate">
+                        <div class="font-serif text-white font-bold tracking-wider text-sm sm:text-lg truncate">CECIL — PORTAL DO CONDOMÍNIO</div>
+                        <div class="text-[10px] font-medium tracking-[0.18em] text-gold-light uppercase truncate">Gestão Condominial • Jacareí - SP</div>
+                    </div>
+                </a>
+
+                <!-- Ações do Cabeçalho -->
+                <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+                    <div id="header-user-info" class="hidden flex-col items-end text-right">
+                        <span id="header-user-name" class="text-sm font-semibold text-white leading-tight"></span>
+                        <span id="header-user-role" class="text-[11px] font-bold uppercase tracking-wider text-gold-light"></span>
+                    </div>
+
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gold/40 text-xs sm:text-sm font-medium text-slate-200 hover:text-gold-light hover:border-gold transition-colors">
+                        <span>← Voltar ao Site</span>
+                    </a>
+
+                    <button id="btn-logout" type="button" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL                                                    -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- BANNER VISÍVEL DE ERRO -->
+        <div id="error-banner" class="hidden mb-6 rounded-2xl bg-red-50 border border-red-300 p-4 sm:p-5 text-red-900 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <svg class="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <div>
+                        <h3 class="font-bold text-sm text-red-800">Atenção — Permissão ou Conexão com o Banco de Dados</h3>
+                        <p id="error-banner-text" class="text-xs sm:text-sm text-red-700 mt-1"></p>
+                    </div>
+                </div>
+                <button id="btn-close-error" type="button" class="text-red-500 hover:text-red-800 p-1 rounded-lg" aria-label="Fechar aviso">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- TELA DE CARREGAMENTO INICIAL -->
+        <section id="view-loading" class="flex flex-col items-center justify-center py-24 text-center">
+            <div class="w-12 h-12 rounded-full border-4 border-navy/20 border-t-gold animate-spin mb-4"></div>
+            <p class="text-navy font-semibold text-sm">Verificando credenciais de acesso...</p>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 1. SEÇÃO DE AUTENTICAÇÃO (#auth-section)                          -->
+        <!-- ================================================================= -->
+        <section id="auth-section" class="hidden max-w-lg mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+                <div class="bg-navy px-6 py-7 text-center border-b border-gold/30">
+                    <span class="inline-block px-3 py-1 rounded-full bg-navy-light border border-gold/40 text-gold-light text-[11px] font-semibold uppercase tracking-widest mb-3">
+                        Acesso Restrito
+                    </span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white">Portal do Condomínio</h1>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-1.5">
+                        Ambiente exclusivo para Moradores, Conselheiros, Assessoria Jurídica e Administração.
+                    </p>
+                </div>
+
+                <!-- Abas Entrar / Solicitar Acesso -->
+                <div class="grid grid-cols-2 border-b border-slate-200 bg-surface">
+                    <button id="auth-tab-login" type="button" class="py-3.5 text-sm font-bold text-navy border-b-2 border-gold bg-white transition-colors">
+                        Entrar
+                    </button>
+                    <button id="auth-tab-register" type="button" class="py-3.5 text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-navy transition-colors">
+                        Solicitar Acesso
+                    </button>
+                </div>
+
+                <!-- Formulário: ENTRAR -->
+                <form id="form-login" class="p-6 sm:p-8 space-y-4">
+                    <div>
+                        <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">E-mail</label>
+                        <input type="email" id="login-email" required autocomplete="email" placeholder="seuemail@exemplo.com" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Senha</label>
+                        <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="btn-forgot-password" type="button" class="text-xs font-semibold text-gold-dark hover:text-navy underline">
+                            Esqueci minha senha
+                        </button>
+                    </div>
+
+                    <button type="submit" id="btn-submit-login" class="btn-gold w-full py-3.5 rounded-xl text-navy-dark font-bold text-sm shadow-md inline-flex items-center justify-center gap-2">
+                        <span>Entrar no Portal</span>
+                    </button>
+                </form>
+
+                <!-- Formulário: SOLICITAR ACESSO -->
+                <form id="form-register" class="hidden p-6 sm:p-8 space-y-4">
+                    <div>
+                        <label for="reg-nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nome Completo *</label>
+                        <input type="text" id="reg-nome" required placeholder="Ex.: Maria Oliveira" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="reg-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">E-mail *</label>
+                            <input type="email" id="reg-email" required placeholder="seuemail@exemplo.com" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="reg-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Senha (mín. 6) *</label>
+                            <input type="password" id="reg-password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="reg-perfil" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Perfil Solicitado *</label>
+                        <select id="reg-perfil" required class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                            <option value="morador">Morador</option>
+                            <option value="conselheiro">Conselheiro / Subsíndico</option>
+                            <option value="advogado">Advogado Master</option>
+                        </select>
+                    </div>
+
+                    <div id="reg-condo-group">
+                        <label for="reg-condo" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Condomínio *</label>
+                        <select id="reg-condo" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                            <option value="">Carregando condomínios...</option>
+                        </select>
+                    </div>
+
+                    <div id="reg-unidade-group">
+                        <label for="reg-unidade" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Apartamento / Bloco *</label>
+                        <input type="text" id="reg-unidade" placeholder="Ex.: Apto 32 - Bloco B" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                    </div>
+
+                    <p class="text-xs text-slate-500 bg-surface p-3 rounded-xl border border-slate-200">
+                        Após enviar a solicitação, seu cadastro ficará em análise até a aprovação do síndico <strong>Cecil Weiss</strong>.
+                    </p>
+
+                    <button type="submit" id="btn-submit-register" class="btn-gold w-full py-3.5 rounded-xl text-navy-dark font-bold text-sm shadow-md inline-flex items-center justify-center gap-2">
+                        <span>Solicitar Acesso</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. TELA DE CADASTRO EM ANÁLISE (#pending-view)                    -->
+        <!-- ================================================================= -->
+        <section id="pending-view" class="hidden max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-lg border border-gold/40 p-8 sm:p-10 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                    Aguardando Aprovação
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-3">Cadastro em Análise</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                    Sua solicitação foi registrada com sucesso e aguarda liberação do síndico <strong>Cecil Weiss</strong>.
+                </p>
+                <div id="pending-user-summary" class="bg-surface rounded-2xl p-4 border border-slate-200 text-left text-sm space-y-1.5 mb-6"></div>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="https://wa.me/5512991782403?text=Ol%C3%A1%20Cecil%2C%20acabei%20de%20solicitar%20acesso%20ao%20Portal%20do%20Condom%C3%ADnio%20e%20aguardo%20aprova%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shadow-sm">
+                        Avisar Síndico no WhatsApp
+                    </a>
+                    <button id="btn-pending-logout" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-surface font-semibold text-sm transition-colors">
+                        Sair da Conta
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. PAINEL ADMINISTRATIVO (#admin-view)                            -->
+        <!-- ================================================================= -->
+        <section id="admin-view" class="hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-navy text-white rounded-2xl p-6 shadow-md border border-gold/30">
+                <div>
+                    <span class="text-gold-light text-xs font-bold uppercase tracking-widest">Painel Administrativo</span>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Gestão Central — Cecil Weiss</h1>
+                    <p class="text-slate-300 text-sm mt-1">Gerencie condomínios, documentos, fornecedores e liberações de acesso em tempo real.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-quick-sanpaul" type="button" class="btn-gold text-navy-dark font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md">
+                        + Cadastrar Residencial San Paul
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Abas do Admin -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                <button type="button" data-admin-tab="condominios" class="admin-tab-btn tab-active px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 transition-colors">
+                    Condomínios
+                </button>
+                <button type="button" data-admin-tab="documentos" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy border border-slate-300 hover:border-gold transition-colors">
+                    Documentos
+                </button>
+                <button type="button" data-admin-tab="fornecedores" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy border border-slate-300 hover:border-gold transition-colors">
+                    Fornecedores
+                </button>
+                <button type="button" data-admin-tab="usuarios" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-navy border border-slate-300 hover:border-gold transition-colors inline-flex items-center gap-2">
+                    Usuários e Acessos
+                    <span id="badge-pending-users" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold">0</span>
+                </button>
+            </div>
+
+            <!-- ABA 1: CONDOMÍNIOS -->
+            <div id="admin-panel-condominios" class="admin-panel">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h2 class="font-serif text-xl font-bold text-navy mb-4">Cadastrar Condomínio</h2>
+                        <form id="form-add-condo" class="space-y-4">
+                            <div>
+                                <label for="condo-nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nome do Condomínio *</label>
+                                <input type="text" id="condo-nome" required placeholder="Ex.: Residencial San Paul" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="condo-cidade" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Cidade *</label>
+                                    <input type="text" id="condo-cidade" required value="Jacareí - SP" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="condo-unidades" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Unidades</label>
+                                    <input type="number" id="condo-unidades" min="1" placeholder="Ex.: 60" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                </div>
+                            </div>
+                            <button type="submit" id="btn-save-condo" class="btn-gold w-full py-3 rounded-xl text-navy-dark font-bold text-sm shadow-sm">
+                                Salvar Condomínio
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="font-serif text-xl font-bold text-navy">Condomínios Cadastrados</h2>
+                            <span id="count-condos" class="text-xs font-semibold text-gold-dark uppercase">0 registros</span>
+                        </div>
+                        <div id="admin-condos-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: DOCUMENTOS -->
+            <div id="admin-panel-documentos" class="admin-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h2 class="font-serif text-xl font-bold text-navy mb-2">Publicar Documento</h2>
+                        <p class="text-xs text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
+                            <strong>Regra de visibilidade:</strong> Moradores veem apenas <em>Ata Condominial</em>, <em>Regimento Interno</em> e <em>Convenção do Condomínio</em>. Conselheiros e Advogado Master veem todas as categorias.
+                        </p>
+                        <form id="form-add-doc" class="space-y-4">
+                            <div>
+                                <label for="doc-condo" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Condomínio *</label>
+                                <select id="doc-condo" required class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none"></select>
+                            </div>
+                            <div>
+                                <label for="doc-titulo" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Título do Documento *</label>
+                                <input type="text" id="doc-titulo" required placeholder="Ex.: Ata da Assembleia Geral 2026" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="doc-categoria" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Categoria *</label>
+                                <select id="doc-categoria" required class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                    <option value="Ata Condominial">Ata Condominial (Morador + Conselho + Advogado)</option>
+                                    <option value="Regimento Interno">Regimento Interno (Morador + Conselho + Advogado)</option>
+                                    <option value="Convenção do Condomínio">Convenção do Condomínio (Morador + Conselho + Advogado)</option>
+                                    <option value="Prestação de Contas / Financeiro">Prestação de Contas / Financeiro (Restrito)</option>
+                                    <option value="Contrato / Jurídico">Contrato / Jurídico (Restrito)</option>
+                                    <option value="Manutenção / Obras">Manutenção / Obras (Restrito)</option>
+                                    <option value="Comunicado Interno">Comunicado Interno (Restrito)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="doc-url" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Link do Google Drive (URL) *</label>
+                                <input type="url" id="doc-url" required placeholder="https://drive.google.com/file/d/..." class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                            </div>
+                            <button type="submit" id="btn-save-doc" class="btn-gold w-full py-3 rounded-xl text-navy-dark font-bold text-sm shadow-sm">
+                                Publicar Documento
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                            <h2 class="font-serif text-xl font-bold text-navy">Documentos Publicados</h2>
+                            <select id="admin-doc-filter" class="rounded-xl border border-slate-300 bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-navy focus:border-gold focus:outline-none">
+                                <option value="todos">Todos os Condomínios</option>
+                            </select>
+                        </div>
+                        <div id="admin-docs-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 3: FORNECEDORES -->
+            <div id="admin-panel-fornecedores" class="admin-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h2 class="font-serif text-xl font-bold text-navy mb-4">Cadastrar Fornecedor</h2>
+                        <form id="form-add-fornecedor" class="space-y-4">
+                            <div>
+                                <label for="forn-condo" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Condomínio *</label>
+                                <select id="forn-condo" required class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                    <option value="todos">Todos os Condomínios</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="forn-nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nome da Empresa *</label>
+                                <input type="text" id="forn-nome" required placeholder="Ex.: Alfa Segurança Patrimonial" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="forn-segmento" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Segmento *</label>
+                                    <select id="forn-segmento" required class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                        <option value="Segurança / Portaria">Segurança / Portaria</option>
+                                        <option value="Limpeza e Conservação">Limpeza e Conservação</option>
+                                        <option value="Manutenção Predial">Manutenção Predial</option>
+                                        <option value="Elevadores">Elevadores</option>
+                                        <option value="Administradora">Administradora</option>
+                                        <option value="Outros">Outros</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="forn-telefone" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Telefone / WhatsApp *</label>
+                                    <input type="text" id="forn-telefone" required placeholder="(12) 99999-9999" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="forn-obs" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Observações</label>
+                                <textarea id="forn-obs" rows="2" placeholder="Ex.: Responsável, vigência do contrato..." class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none resize-y"></textarea>
+                            </div>
+                            <button type="submit" id="btn-save-forn" class="btn-gold w-full py-3 rounded-xl text-navy-dark font-bold text-sm shadow-sm">
+                                Salvar Fornecedor
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="font-serif text-xl font-bold text-navy">Empresas Fornecedoras</h2>
+                            <span id="count-fornecedores" class="text-xs font-semibold text-gold-dark uppercase">0 registros</span>
+                        </div>
+                        <div id="admin-fornecedores-list" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 4: USUÁRIOS E ACESSOS -->
+            <div id="admin-panel-usuarios" class="admin-panel hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h2 class="font-serif text-xl font-bold text-navy">Usuários e Acessos</h2>
+                        <p class="text-xs text-slate-500 mt-1">Cadastros pendentes aparecem primeiro. Aprove, bloqueie, altere o perfil/condomínio ou remova o registro.</p>
+                    </div>
+                    <span id="count-usuarios" class="text-xs font-semibold text-gold-dark uppercase">0 usuários</span>
+                </div>
+                <div id="admin-usuarios-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. VISÃO DE MEMBROS APROVADOS (#member-view)                      -->
+        <!-- ================================================================= -->
+        <section id="member-view" class="hidden space-y-8">
+            <div class="bg-navy text-white rounded-2xl p-6 sm:p-8 shadow-md border border-gold/30 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <span id="member-role-badge" class="inline-block px-3 py-1 rounded-full bg-navy-light border border-gold/40 text-gold-light text-xs font-bold uppercase tracking-widest mb-2"></span>
+                    <h1 id="member-title" class="font-serif text-2xl sm:text-3xl font-bold"></h1>
+                    <p id="member-subtitle" class="text-slate-300 text-sm mt-1"></p>
+                </div>
+
+                <!-- Seletor de Condomínio (Advogado Master) -->
+                <div id="member-condo-filter-wrap" class="hidden w-full lg:w-72">
+                    <label for="member-condo-filter" class="block text-[11px] font-semibold uppercase tracking-wider text-gold-light mb-1.5">Filtrar por Condomínio</label>
+                    <select id="member-condo-filter" class="w-full rounded-xl border border-gold/40 bg-navy-light px-4 py-2.5 text-sm text-white font-semibold focus:border-gold focus:outline-none">
+                        <option value="todos">Todos os Condomínios</option>
+                    </select>
+                </div>
+
+                <!-- Botão WhatsApp Direto (Morador) -->
+                <a id="member-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors shadow-lg shrink-0">
+                    <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2C6.491 2 2 6.491 2 12.031c0 1.766.462 3.49 1.339 5.008L2 22l5.093-1.335a9.97 9.97 0 004.938 1.307h.004c5.539 0 10.03-4.491 10.03-10.031C22.065 6.491 17.571 2 12.031 2zm5.828 14.172c-.246.693-1.439 1.326-1.992 1.409-.516.077-1.186.109-1.916-.122-.442-.14-.998-.327-1.716-.637-3.02-1.305-4.992-4.364-5.143-4.565-.15-.201-1.227-1.633-1.227-3.115 0-1.482.776-2.211 1.052-2.512.276-.301.602-.376.803-.376.201 0 .401.002.577.01.185.009.433-.07.677.517.251.603.853 2.085.928 2.235.075.151.125.327.025.527-.1.201-.15.327-.301.502-.15.176-.316.392-.451.527-.151.15-.308.313-.133.614.176.301.781 1.289 1.677 2.088 1.153 1.028 2.125 1.347 2.426 1.498.301.151.477.125.652-.075.176-.201.753-.879.954-1.18.201-.301.401-.251.677-.151.276.1 1.756.828 2.057.979.301.15.502.226.577.351.075.126.075.728-.171 1.421z"/>
+                    </svg>
+                    Falar com o Síndico (WhatsApp)
+                </a>
+            </div>
+
+            <div id="member-content-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div id="member-docs-col" class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h2 id="member-docs-heading" class="font-serif text-xl font-bold text-navy mb-1">Documentos</h2>
+                    <p id="member-docs-sub" class="text-xs text-slate-500 mb-5"></p>
+                    <div id="member-docs-list" class="space-y-3"></div>
+                </div>
+
+                <div id="member-forn-col" class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                    <h2 class="font-serif text-xl font-bold text-navy mb-1">Fornecedores e Parceiros</h2>
+                    <p class="text-xs text-slate-500 mb-5">Empresas cadastradas para atendimento condominial.</p>
+                    <div id="member-forn-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- RODAPÉ                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-dark text-slate-400 border-t border-gold/20 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <span>&copy; <span id="portal-year">2026</span> Cecil — Gestão Condominial. Todos os direitos reservados.</span>
+            <span class="text-slate-500">Ambiente protegido via Firebase Authentication</span>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIRMAÇÃO                                                  -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-navy-dark/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
+            <h3 id="confirm-title" class="font-serif text-xl font-bold text-navy mb-2">Confirmar ação</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-surface">
+                    Cancelar
+                </button>
+                <button id="confirm-ok" type="button" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST)                                         -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy text-white border border-gold/60 rounded-xl shadow-2xl px-5 py-3.5 flex items-center gap-3">
+            <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+            <p id="toast-message" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FIREBASE MODULAR SDK v10.12.2 + LÓGICA DO PORTAL                      -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            sendPasswordResetEmail,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDoc,
+            getDocs,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBKtyx-bWJkqnX9p5qoBFAv5JyG-dclGmk",
+            authDomain: "cecil-gestao.firebaseapp.com",
+            projectId: "cecil-gestao",
+            storageBucket: "cecil-gestao.firebasestorage.app",
+            messagingSenderId: "813729036974",
+            appId: "1:813729036974:web:a5a8e2819030e374c38b3f",
+            measurementId: "G-SCG98NJ4KS"
+        };
+
+        const ADMIN_EMAIL = "cecilgestaocondominial@gmail.com";
+        const WHATSAPP_SINDICO = "5512991782403";
+        const CATEGORIAS_MORADOR = [
+            "Ata Condominial",
+            "Regimento Interno",
+            "Convenção do Condomínio"
+        ];
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const state = {
+            condominios: [],
+            documentos: [],
+            fornecedores: [],
+            usuarios: [],
+            currentUser: null,
+            currentProfile: null
+        };
+
+        let isRegistering = false;
+
+        // =====================================================================
+        // UTILITÁRIOS DE UI
+        // =====================================================================
+        let toastTimer = null;
+        function showToast(message, type = "info") {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            const dotEl = document.getElementById("toast-dot");
+            msgEl.textContent = message;
+            dotEl.className = "w-2.5 h-2.5 rounded-full shrink-0 " + (
+                type === "error" ? "bg-red-400" :
+                type === "success" ? "bg-emerald-400" : "bg-gold"
+            );
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 4200);
+        }
+
+        function showErrorBanner(message) {
+            const banner = document.getElementById("error-banner");
+            document.getElementById("error-banner-text").textContent = message;
+            banner.classList.remove("hidden");
+        }
+
+        function hideErrorBanner() {
+            document.getElementById("error-banner").classList.add("hidden");
+        }
+
+        document.getElementById("btn-close-error").addEventListener("click", hideErrorBanner);
+
+        function askConfirm(title, message) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById("confirm-modal");
+                document.getElementById("confirm-title").textContent = title;
+                document.getElementById("confirm-message").textContent = message;
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+
+                const btnOk = document.getElementById("confirm-ok");
+                const btnCancel = document.getElementById("confirm-cancel");
+
+                const cleanup = (result) => {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                    btnOk.removeEventListener("click", onOk);
+                    btnCancel.removeEventListener("click", onCancel);
+                    resolve(result);
+                };
+                const onOk = () => cleanup(true);
+                const onCancel = () => cleanup(false);
+
+                btnOk.addEventListener("click", onOk);
+                btnCancel.addEventListener("click", onCancel);
+            });
+        }
+
+        function setButtonLoading(btn, isLoading, defaultText, loadingText = "Processando...") {
+            if (!btn) return;
+            btn.disabled = isLoading;
+            btn.innerHTML = isLoading
+                ? `<span class="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span><span>${loadingText}</span>`
+                : `<span>${defaultText}</span>`;
+        }
+
+        function showView(viewId) {
+            const views = ["view-loading", "auth-section", "pending-view", "admin-view", "member-view"];
+            views.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle("hidden", id !== viewId);
+            });
+        }
+
+        function escapeHtml(str = "") {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeUrl(url = "") {
+            const clean = String(url).trim();
+            if (!clean) return "#";
+            if (/^https?:\/\//i.test(clean)) return clean;
+            return "https://" + clean;
+        }
+
+        function getCondoName(condoId, fallbackName = "") {
+            if (condoId === "todos") return "Todos os Condomínios";
+            const found = state.condominios.find((c) => c.id === condoId);
+            if (found) return found.nome;
+            return fallbackName || "Condomínio não vinculado";
+        }
+
+        function formatPerfilLabel(perfil) {
+            const map = {
+                admin: "ADMINISTRADOR",
+                advogado: "ADVOGADO MASTER",
+                conselheiro: "CONSELHEIRO / SUBSÍNDICO",
+                morador: "MORADOR"
+            };
+            return map[perfil] || "MORADOR";
+        }
+
+        function translateAuthError(code) {
+            const map = {
+                "auth/email-already-in-use": "Este e-mail já está cadastrado. Use a aba 'Entrar' ou clique em 'Esqueci minha senha'.",
+                "auth/wrong-password": "Senha incorreta. Tente novamente ou clique em 'Esqueci minha senha'.",
+                "auth/invalid-credential": "E-mail ou senha incorretos. Verifique seus dados.",
+                "auth/weak-password": "A senha deve ter no mínimo 6 caracteres.",
+                "auth/user-not-found": "Nenhuma conta encontrada com este e-mail.",
+                "auth/invalid-email": "Digite um endereço de e-mail válido.",
+                "auth/too-many-requests": "Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente."
+            };
+            return map[code] || "Não foi possível concluir a autenticação. Verifique seus dados e tente novamente.";
+        }
+
+        function handleFirestoreError(err, contexto = "carregar os dados") {
+            console.error(`Erro Firestore (${contexto}):`, err);
+            if (err && err.code === "permission-denied") {
+                showErrorBanner(
+                    `Acesso negado pelo Firebase Firestore ao ${contexto} (permission-denied). Atualize as Regras do Firestore no Console do Firebase para liberar as coleções 'condominios', 'usuarios', 'documentos' e 'fornecedores'.`
+                );
+            } else {
+                showErrorBanner(`Erro ao ${contexto}: ${err?.message || "Verifique sua conexão com a internet."}`);
             }
         }
 
         // =====================================================================
-        // INICIALIZAÇÃO GERAL DA PÁGINA
+        // LEITURA DAS COLEÇÕES DO FIRESTORE
         // =====================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            // Ano dinâmico no rodapé
-            const yearEl = document.getElementById('current-year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        async function loadCondominios({ silentOnDenied = false } = {}) {
+            try {
+                const snap = await getDocs(collection(db, "condominios"));
+                state.condominios = snap.docs
+                    .map((d) => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (a.nome || "").localeCompare(b.nome || ""));
+                populateCondoSelects();
+                return true;
+            } catch (err) {
+                if (silentOnDenied && err?.code === "permission-denied") {
+                    const regCondo = document.getElementById("reg-condo");
+                    if (regCondo) {
+                        regCondo.innerHTML = `<option value="">Libere leitura pública em 'condominios' nas Regras do Firestore</option>`;
+                    }
+                    return false;
+                }
+                handleFirestoreError(err, "carregar a lista de condomínios");
+                return false;
+            }
+        }
 
-            // Eventos do formulário de proposta
-            document.getElementById('btn-prop-whatsapp')?.addEventListener('click', () => validarEEnviarProposta('whatsapp'));
-            document.getElementById('btn-prop-email')?.addEventListener('click', () => validarEEnviarProposta('email'));
+        async function loadDocumentos() {
+            try {
+                const snap = await getDocs(collection(db, "documentos"));
+                state.documentos = snap.docs
+                    .map((d) => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.criadoEm?.seconds || 0) - (a.criadoEm?.seconds || 0));
+                return true;
+            } catch (err) {
+                handleFirestoreError(err, "carregar os documentos");
+                return false;
+            }
+        }
 
-            // Menu Mobile
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('icon-open');
-            const iconClose = document.getElementById('icon-close');
+        async function loadFornecedores() {
+            try {
+                const snap = await getDocs(collection(db, "fornecedores"));
+                state.fornecedores = snap.docs
+                    .map((d) => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (a.nome || "").localeCompare(b.nome || ""));
+                return true;
+            } catch (err) {
+                handleFirestoreError(err, "carregar os fornecedores");
+                return false;
+            }
+        }
 
-            menuBtn?.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.toggle('hidden');
-                iconOpen.classList.toggle('hidden', !isHidden);
-                iconClose.classList.toggle('hidden', isHidden);
-                menuBtn.setAttribute('aria-expanded', String(!isHidden));
-            });
-
-            document.querySelectorAll('.mobile-link').forEach((link) => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                    iconOpen.classList.remove('hidden');
-                    iconClose.classList.add('hidden');
-                    menuBtn.setAttribute('aria-expanded', 'false');
-                });
-            });
-
-            // Animação suave ao rolar (IntersectionObserver)
-            const reveals = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach((entry) => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                            observer.unobserve(entry.target);
-                        }
+        async function loadUsuarios() {
+            try {
+                const snap = await getDocs(collection(db, "usuarios"));
+                state.usuarios = snap.docs
+                    .map((d) => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => {
+                        const aPend = a.status !== "aprovado" ? 0 : 1;
+                        const bPend = b.status !== "aprovado" ? 0 : 1;
+                        return aPend - bPend || (a.nome || "").localeCompare(b.nome || "");
                     });
-                }, { threshold: 0.12 });
+                return true;
+            } catch (err) {
+                handleFirestoreError(err, "carregar os usuários");
+                return false;
+            }
+        }
 
-                reveals.forEach((el) => observer.observe(el));
+        function populateCondoSelects() {
+            const regCondo = document.getElementById("reg-condo");
+            if (regCondo) {
+                const cur = regCondo.value;
+                if (state.condominios.length === 0) {
+                    regCondo.innerHTML = `<option value="">Nenhum condomínio cadastrado ainda</option>`;
+                } else {
+                    regCondo.innerHTML = `<option value="">Selecione seu condomínio...</option>` +
+                        state.condominios.map((c) => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join("");
+                    if (cur) regCondo.value = cur;
+                }
+            }
+
+            const docCondo = document.getElementById("doc-condo");
+            if (docCondo) {
+                docCondo.innerHTML = state.condominios.length
+                    ? state.condominios.map((c) => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join("")
+                    : `<option value="">Cadastre um condomínio primeiro</option>`;
+            }
+
+            ["admin-doc-filter", "member-condo-filter"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const current = el.value || "todos";
+                el.innerHTML = `<option value="todos">Todos os Condomínios</option>` +
+                    state.condominios.map((c) => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join("");
+                el.value = current;
+            });
+
+            const fornCondo = document.getElementById("forn-condo");
+            if (fornCondo) {
+                fornCondo.innerHTML = `<option value="todos">Todos os Condomínios</option>` +
+                    state.condominios.map((c) => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join("");
+            }
+        }
+
+        // =====================================================================
+        // CARDS REUTILIZÁVEIS
+        // =====================================================================
+        function renderDocumentCard(docItem, { showCondo = false, allowDelete = false } = {}) {
+            const isMoradorVisible = CATEGORIAS_MORADOR.includes(docItem.categoria);
+            const badgeClass = isMoradorVisible
+                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                : "bg-amber-50 text-amber-800 border-amber-200";
+            const safeUrl = normalizeUrl(docItem.url);
+
+            return `
+                <div class="p-4 rounded-xl bg-surface border border-slate-200 hover:border-gold/70 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">
+                                ${escapeHtml(docItem.categoria)}
+                            </span>
+                            ${showCondo ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-navy/10 text-navy">${escapeHtml(getCondoName(docItem.condominioId))}</span>` : ""}
+                        </div>
+                        <div class="font-bold text-navy text-sm sm:text-base truncate">${escapeHtml(docItem.titulo)}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy hover:bg-navy-light text-gold-light text-xs font-semibold transition-colors">
+                            Abrir Documento →
+                        </a>
+                        ${allowDelete ? `
+                            <button type="button" data-delete-doc="${docItem.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors" title="Excluir documento">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        ` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFornecedorCard(forn, { allowDelete = false } = {}) {
+            const digits = (forn.telefone || "").replace(/\D/g, "");
+            const waLink = digits ? `https://wa.me/55${digits}` : "#";
+            const segmento = forn.segmento || forn.categoria || "Serviços";
+            return `
+                <div class="p-4 rounded-xl bg-surface border border-slate-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="min-w-0 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-navy text-gold-light">${escapeHtml(segmento)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">${escapeHtml(getCondoName(forn.condominioId))}</span>
+                        </div>
+                        <div class="font-bold text-navy text-sm sm:text-base">${escapeHtml(forn.nome)}</div>
+                        <div class="text-xs text-slate-600 font-medium">Tel/WhatsApp: ${escapeHtml(forn.telefone)}</div>
+                        ${forn.observacoes ? `<p class="text-xs text-slate-500">${escapeHtml(forn.observacoes)}</p>` : ""}
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${digits ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">WhatsApp</a>` : ""}
+                        ${allowDelete ? `
+                            <button type="button" data-delete-forn="${forn.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200" title="Excluir fornecedor">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        ` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DO PAINEL ADMIN
+        // =====================================================================
+        function renderAdminDashboard() {
+            const hasSanPaul = state.condominios.some((c) => (c.nome || "").toLowerCase().includes("san paul"));
+            document.getElementById("btn-quick-sanpaul").classList.toggle("hidden", hasSanPaul);
+
+            document.getElementById("count-condos").textContent = `${state.condominios.length} registro(s)`;
+            const condosEl = document.getElementById("admin-condos-list");
+            condosEl.innerHTML = state.condominios.length
+                ? state.condominios.map((c) => `
+                    <div class="p-4 rounded-xl bg-surface border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-navy">${escapeHtml(c.nome)}</div>
+                            <div class="text-xs text-slate-500">${escapeHtml(c.cidade || "Jacareí - SP")} ${c.unidades ? `&bull; ${escapeHtml(c.unidades)} unidades` : ""}</div>
+                        </div>
+                        <button type="button" data-delete-condo="${c.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200" title="Excluir condomínio">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                    </div>
+                `).join("")
+                : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum condomínio cadastrado ainda.</p>`;
+
+            renderAdminDocsList();
+
+            document.getElementById("count-fornecedores").textContent = `${state.fornecedores.length} registro(s)`;
+            const fornEl = document.getElementById("admin-fornecedores-list");
+            fornEl.innerHTML = state.fornecedores.length
+                ? state.fornecedores.map((f) => renderFornecedorCard(f, { allowDelete: true })).join("")
+                : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum fornecedor cadastrado ainda.</p>`;
+
+            const pendingCount = state.usuarios.filter((u) => u.status !== "aprovado").length;
+            const badgePending = document.getElementById("badge-pending-users");
+            badgePending.textContent = pendingCount;
+            badgePending.classList.toggle("hidden", pendingCount === 0);
+
+            document.getElementById("count-usuarios").textContent = `${state.usuarios.length} usuário(s)`;
+            const usersEl = document.getElementById("admin-usuarios-list");
+            if (state.usuarios.length === 0) {
+                usersEl.innerHTML = `<p class="text-sm text-slate-500 py-4 text-center">Nenhum usuário solicitou acesso ainda.</p>`;
             } else {
-                reveals.forEach((el) => el.classList.add('visible'));
+                usersEl.innerHTML = state.usuarios.map((u) => {
+                    const isAprovado = u.status === "aprovado";
+                    const perfilAtual = u.perfil || u.role || "morador";
+                    const condoOptions = `<option value="todos" ${u.condominioId === "todos" ? "selected" : ""}>Todos os Condomínios</option>` +
+                        state.condominios.map((c) => `<option value="${c.id}" ${u.condominioId === c.id ? "selected" : ""}>${escapeHtml(c.nome)}</option>`).join("");
+
+                    return `
+                        <div class="p-4 rounded-2xl border ${isAprovado ? "bg-surface border-slate-200" : "bg-amber-50/70 border-amber-300"} flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="font-bold text-navy text-sm sm:text-base">${escapeHtml(u.nome || "Sem nome")}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isAprovado ? "bg-emerald-100 text-emerald-800" : "bg-amber-200 text-amber-900"}">
+                                        ${isAprovado ? "Aprovado" : "Pendente"}
+                                    </span>
+                                </div>
+                                <div class="text-xs text-slate-600">
+                                    ${escapeHtml(u.email)}
+                                    ${u.condominioId ? `&bull; ${escapeHtml(getCondoName(u.condominioId, u.condominioNome))}` : ""}
+                                    ${u.unidade ? `&bull; ${escapeHtml(u.unidade)}` : ""}
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <select data-user-condo="${u.id}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-navy focus:border-gold focus:outline-none">
+                                    ${condoOptions}
+                                </select>
+
+                                <select data-user-perfil="${u.id}" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-navy focus:border-gold focus:outline-none">
+                                    <option value="morador" ${perfilAtual === "morador" ? "selected" : ""}>Morador</option>
+                                    <option value="conselheiro" ${perfilAtual === "conselheiro" ? "selected" : ""}>Conselheiro / Subsíndico</option>
+                                    <option value="advogado" ${perfilAtual === "advogado" ? "selected" : ""}>Advogado Master</option>
+                                </select>
+
+                                <button type="button" data-toggle-status="${u.id}" data-current-status="${u.status || "pendente"}" class="px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${isAprovado ? "bg-amber-100 text-amber-900 hover:bg-amber-200" : "bg-emerald-600 text-white hover:bg-emerald-700"}">
+                                    ${isAprovado ? "Bloquear" : "Aprovar"}
+                                </button>
+
+                                <button type="button" data-delete-user="${u.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200" title="Excluir registro de usuário">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function renderAdminDocsList() {
+            const filterVal = document.getElementById("admin-doc-filter").value;
+            const filtered = filterVal === "todos"
+                ? state.documentos
+                : state.documentos.filter((d) => d.condominioId === filterVal);
+
+            const docsEl = document.getElementById("admin-docs-list");
+            docsEl.innerHTML = filtered.length
+                ? filtered.map((d) => renderDocumentCard(d, { showCondo: true, allowDelete: true })).join("")
+                : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum documento encontrado para este filtro.</p>`;
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DA VISÃO DE MEMBROS (#member-view)
+        // =====================================================================
+        function renderMemberView() {
+            const profile = state.currentProfile;
+            const perfil = profile.perfil || profile.role || "morador";
+
+            const roleBadge = document.getElementById("member-role-badge");
+            const titleEl = document.getElementById("member-title");
+            const subEl = document.getElementById("member-subtitle");
+            const filterWrap = document.getElementById("member-condo-filter-wrap");
+            const waBtn = document.getElementById("member-whatsapp-btn");
+            const docsCol = document.getElementById("member-docs-col");
+            const fornCol = document.getElementById("member-forn-col");
+            const docsHeading = document.getElementById("member-docs-heading");
+            const docsSub = document.getElementById("member-docs-sub");
+            const docsList = document.getElementById("member-docs-list");
+            const fornList = document.getElementById("member-forn-list");
+
+            if (perfil === "advogado") {
+                roleBadge.textContent = "Acesso Master — Assessoria Jurídica";
+                titleEl.textContent = `Olá, ${profile.nome || "Dr. Henrique Barbosa"}`;
+                subEl.textContent = "Acesso integral a todos os condomínios, documentos e empresas fornecedoras.";
+                filterWrap.classList.remove("hidden");
+                waBtn.classList.add("hidden");
+                waBtn.classList.remove("inline-flex");
+                fornCol.classList.remove("hidden");
+                docsCol.className = "lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200";
+                docsHeading.textContent = "Todos os Documentos";
+                docsSub.textContent = "Visualização completa de todas as categorias e condomínios.";
+
+                const selectedCondo = document.getElementById("member-condo-filter").value;
+                const docs = selectedCondo === "todos"
+                    ? state.documentos
+                    : state.documentos.filter((d) => d.condominioId === selectedCondo);
+                const forns = selectedCondo === "todos"
+                    ? state.fornecedores
+                    : state.fornecedores.filter((f) => f.condominioId === "todos" || f.condominioId === selectedCondo);
+
+                docsList.innerHTML = docs.length
+                    ? docs.map((d) => renderDocumentCard(d, { showCondo: true })).join("")
+                    : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum documento publicado para este filtro.</p>`;
+                fornList.innerHTML = forns.length
+                    ? forns.map((f) => renderFornecedorCard(f)).join("")
+                    : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum fornecedor cadastrado para este filtro.</p>`;
+                return;
+            }
+
+            if (perfil === "conselheiro") {
+                const condoName = getCondoName(profile.condominioId, profile.condominioNome);
+                roleBadge.textContent = "Conselheiro / Subsíndico";
+                titleEl.textContent = condoName;
+                subEl.textContent = `${profile.nome} (${profile.unidade || "Conselho"}) — Acesso integral aos documentos e fornecedores deste condomínio.`;
+                filterWrap.classList.add("hidden");
+                waBtn.classList.add("hidden");
+                waBtn.classList.remove("inline-flex");
+                fornCol.classList.remove("hidden");
+                docsCol.className = "lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200";
+                docsHeading.textContent = "Pasta Completa do Condomínio";
+                docsSub.textContent = "Atas, Regimento, Convenção, Prestação de Contas, Contratos e Obras.";
+
+                const docs = state.documentos.filter((d) => d.condominioId === profile.condominioId);
+                const forns = state.fornecedores.filter((f) => f.condominioId === "todos" || f.condominioId === profile.condominioId);
+
+                docsList.innerHTML = docs.length
+                    ? docs.map((d) => renderDocumentCard(d)).join("")
+                    : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum documento publicado ainda para este condomínio.</p>`;
+                fornList.innerHTML = forns.length
+                    ? forns.map((f) => renderFornecedorCard(f)).join("")
+                    : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum fornecedor cadastrado para este condomínio.</p>`;
+                return;
+            }
+
+            // PERFIL: MORADOR
+            const condoName = getCondoName(profile.condominioId, profile.condominioNome);
+            const unidade = profile.unidade || "Unidade não informada";
+            roleBadge.textContent = "Área Exclusiva do Morador";
+            titleEl.textContent = condoName;
+            subEl.textContent = `Bem-vindo(a), ${profile.nome} • ${unidade}`;
+            filterWrap.classList.add("hidden");
+            waBtn.classList.remove("hidden");
+            waBtn.classList.add("inline-flex");
+            const waMsg = `Olá Cecil, sou ${profile.nome}, morador(a) do ${condoName} (${unidade}).`;
+            waBtn.href = `https://wa.me/${WHATSAPP_SINDICO}?text=${encodeURIComponent(waMsg)}`;
+
+            fornCol.classList.add("hidden");
+            docsCol.className = "lg:col-span-12 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200";
+            docsHeading.textContent = "Documentos Oficiais do Condomínio";
+            docsSub.textContent = "Atas Condominiais, Regimento Interno e Convenção do Condomínio disponíveis para consulta.";
+
+            const docs = state.documentos.filter(
+                (d) => d.condominioId === profile.condominioId && CATEGORIAS_MORADOR.includes(d.categoria)
+            );
+
+            docsList.innerHTML = docs.length
+                ? docs.map((d) => renderDocumentCard(d)).join("")
+                : `<p class="text-sm text-slate-500 py-6 text-center">Nenhuma Ata Condominial, Regimento Interno ou Convenção publicado ainda para o seu condomínio.</p>`;
+        }
+
+        // =====================================================================
+        // FLUXO CENTRAL DE USUÁRIO AUTENTICADO
+        // =====================================================================
+        async function handleAuthenticatedUser(user, overrideProfile = null) {
+            const btnLogout = document.getElementById("btn-logout");
+            const headerUserInfo = document.getElementById("header-user-info");
+            hideErrorBanner();
+
+            if (!user) {
+                state.currentUser = null;
+                state.currentProfile = null;
+                btnLogout.classList.add("hidden");
+                btnLogout.classList.remove("inline-flex");
+                headerUserInfo.classList.add("hidden");
+                headerUserInfo.classList.remove("sm:flex");
+                showView("auth-section");
+                await loadCondominios({ silentOnDenied: true });
+                return;
+            }
+
+            state.currentUser = user;
+            document.getElementById("auth-section").classList.add("hidden");
+            btnLogout.classList.remove("hidden");
+            btnLogout.classList.add("inline-flex");
+            headerUserInfo.classList.remove("hidden");
+            headerUserInfo.classList.add("sm:flex");
+
+            // 1. ADMIN
+            if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+                state.currentProfile = { nome: "Cecil Weiss", email: user.email, perfil: "admin", status: "aprovado" };
+                document.getElementById("header-user-name").textContent = "Cecil Weiss";
+                document.getElementById("header-user-role").textContent = "ADMINISTRADOR";
+                showView("admin-view");
+
+                await Promise.all([
+                    loadCondominios(),
+                    loadDocumentos(),
+                    loadFornecedores(),
+                    loadUsuarios()
+                ]);
+                renderAdminDashboard();
+                return;
+            }
+
+            // 2. MEMBROS / PENDENTES
+            showView("view-loading");
+            let userData = overrideProfile ? { id: user.uid, ...overrideProfile } : null;
+
+            if (!userData) {
+                try {
+                    const userSnap = await getDoc(doc(db, "usuarios", user.uid));
+                    if (userSnap.exists()) {
+                        userData = { id: userSnap.id, ...userSnap.data() };
+                    }
+                } catch (err) {
+                    handleFirestoreError(err, "verificar seu cadastro de usuário");
+                }
+            }
+
+            const perfil = userData?.perfil || userData?.role || "morador";
+            const status = userData?.status || (userData?.aprovado ? "aprovado" : "pendente");
+
+            state.currentProfile = userData
+                ? { ...userData, perfil, status }
+                : { nome: user.email, email: user.email, perfil: "morador", status: "pendente" };
+
+            document.getElementById("header-user-name").textContent = state.currentProfile.nome || user.email;
+            document.getElementById("header-user-role").textContent = formatPerfilLabel(perfil);
+
+            if (!userData || status !== "aprovado") {
+                document.getElementById("pending-user-summary").innerHTML = `
+                    <div><strong class="text-navy">Nome:</strong> ${escapeHtml(state.currentProfile.nome || "-")}</div>
+                    <div><strong class="text-navy">E-mail:</strong> ${escapeHtml(user.email)}</div>
+                    ${state.currentProfile.condominioNome ? `<div><strong class="text-navy">Condomínio:</strong> ${escapeHtml(state.currentProfile.condominioNome)}</div>` : ""}
+                    ${state.currentProfile.unidade ? `<div><strong class="text-navy">Unidade:</strong> ${escapeHtml(state.currentProfile.unidade)}</div>` : ""}
+                    <div><strong class="text-navy">Perfil solicitado:</strong> ${escapeHtml(formatPerfilLabel(perfil))}</div>
+                `;
+                showView("pending-view");
+                return;
+            }
+
+            await loadCondominios();
+            await loadDocumentos();
+            if (perfil === "advogado" || perfil === "conselheiro") {
+                await loadFornecedores();
+            }
+            renderMemberView();
+            showView("member-view");
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (isRegistering) return;
+            await handleAuthenticatedUser(user);
+        });
+
+        // =====================================================================
+        // ABAS LOGIN / SOLICITAR ACESSO E EVENTOS DE AUTENTICAÇÃO
+        // =====================================================================
+        const tabLogin = document.getElementById("auth-tab-login");
+        const tabRegister = document.getElementById("auth-tab-register");
+        const formLogin = document.getElementById("form-login");
+        const formRegister = document.getElementById("form-register");
+
+        function switchAuthTab(mode) {
+            const isReg = mode === "register";
+            formLogin.classList.toggle("hidden", isReg);
+            formRegister.classList.toggle("hidden", !isReg);
+            tabLogin.className = isReg
+                ? "py-3.5 text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-navy transition-colors"
+                : "py-3.5 text-sm font-bold text-navy border-b-2 border-gold bg-white transition-colors";
+            tabRegister.className = isReg
+                ? "py-3.5 text-sm font-bold text-navy border-b-2 border-gold bg-white transition-colors"
+                : "py-3.5 text-sm font-semibold text-slate-500 border-b-2 border-transparent hover:text-navy transition-colors";
+        }
+
+        tabLogin.addEventListener("click", () => switchAuthTab("login"));
+        tabRegister.addEventListener("click", () => switchAuthTab("register"));
+
+        if (new URLSearchParams(window.location.search).get("tab") === "register") {
+            switchAuthTab("register");
+        }
+
+        document.getElementById("reg-perfil").addEventListener("change", (e) => {
+            const isAdv = e.target.value === "advogado";
+            document.getElementById("reg-condo-group").classList.toggle("hidden", isAdv);
+            document.getElementById("reg-unidade-group").classList.toggle("hidden", isAdv);
+        });
+
+        formLogin.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+            const btn = document.getElementById("btn-submit-login");
+
+            setButtonLoading(btn, true, "Entrar no Portal", "Entrando...");
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast("Login realizado com sucesso!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast(translateAuthError(err.code), "error");
+            } finally {
+                setButtonLoading(btn, false, "Entrar no Portal");
             }
         });
+
+        document.getElementById("btn-forgot-password").addEventListener("click", async () => {
+            const email = document.getElementById("login-email").value.trim();
+            if (!email) {
+                showToast("Digite seu e-mail no campo acima para receber o link de redefinição.", "error");
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showToast("E-mail de redefinição enviado! Verifique sua caixa de entrada e spam.", "success");
+            } catch (err) {
+                console.error(err);
+                showToast(translateAuthError(err.code), "error");
+            }
+        });
+
+        formRegister.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById("reg-nome").value.trim();
+            const email = document.getElementById("reg-email").value.trim();
+            const password = document.getElementById("reg-password").value;
+            const perfil = document.getElementById("reg-perfil").value;
+            const condominioId = perfil === "advogado" ? "todos" : document.getElementById("reg-condo").value;
+            const condominioNome = perfil === "advogado" ? "Todos os Condomínios" : getCondoName(condominioId);
+            const unidade = perfil === "advogado" ? "Assessoria Jurídica" : document.getElementById("reg-unidade").value.trim();
+
+            if (perfil !== "advogado" && (!condominioId || !unidade)) {
+                showToast("Selecione o seu condomínio e informe seu apartamento/bloco.", "error");
+                return;
+            }
+
+            const btn = document.getElementById("btn-submit-register");
+            setButtonLoading(btn, true, "Solicitar Acesso", "Enviando...");
+            isRegistering = true;
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                const profilePayload = {
+                    nome,
+                    email,
+                    perfil,
+                    condominioId,
+                    condominioNome,
+                    unidade,
+                    status: "pendente"
+                };
+
+                await setDoc(doc(db, "usuarios", cred.user.uid), {
+                    ...profilePayload,
+                    criadoEm: serverTimestamp()
+                });
+
+                isRegistering = false;
+                formRegister.reset();
+                document.getElementById("reg-condo-group").classList.remove("hidden");
+                document.getElementById("reg-unidade-group").classList.remove("hidden");
+                showToast("Solicitação enviada! Seu cadastro está em análise.", "success");
+                await handleAuthenticatedUser(cred.user, profilePayload);
+            } catch (err) {
+                isRegistering = false;
+                console.error(err);
+                if (err.code && err.code.startsWith("auth/")) {
+                    showToast(translateAuthError(err.code), "error");
+                } else {
+                    handleFirestoreError(err, "salvar sua solicitação de cadastro");
+                }
+            } finally {
+                setButtonLoading(btn, false, "Solicitar Acesso");
+            }
+        });
+
+        const handleLogout = async () => {
+            await signOut(auth);
+            showToast("Você saiu do portal com segurança.", "info");
+        };
+        document.getElementById("btn-logout").addEventListener("click", handleLogout);
+        document.getElementById("btn-pending-logout").addEventListener("click", handleLogout);
+
+        // =====================================================================
+        // ABAS E CRUD DO PAINEL ADMIN
+        // =====================================================================
+        document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const target = btn.dataset.adminTab;
+                document.querySelectorAll(".admin-tab-btn").forEach((b) => {
+                    const isTarget = b.dataset.adminTab === target;
+                    b.classList.toggle("tab-active", isTarget);
+                    b.classList.toggle("bg-white", !isTarget);
+                    b.classList.toggle("text-navy", !isTarget);
+                });
+                document.querySelectorAll(".admin-panel").forEach((panel) => {
+                    panel.classList.toggle("hidden", panel.id !== `admin-panel-${target}`);
+                });
+            });
+        });
+
+        document.getElementById("btn-quick-sanpaul").addEventListener("click", async () => {
+            const btn = document.getElementById("btn-quick-sanpaul");
+            setButtonLoading(btn, true, "+ Cadastrar Residencial San Paul", "Cadastrando...");
+            try {
+                await addDoc(collection(db, "condominios"), {
+                    nome: "Residencial San Paul",
+                    cidade: "Jacareí - SP",
+                    unidades: 60,
+                    criadoEm: serverTimestamp()
+                });
+                await loadCondominios();
+                renderAdminDashboard();
+                showToast("Residencial San Paul cadastrado com sucesso!", "success");
+            } catch (err) {
+                handleFirestoreError(err, "cadastrar o Residencial San Paul");
+            } finally {
+                setButtonLoading(btn, false, "+ Cadastrar Residencial San Paul");
+            }
+        });
+
+        document.getElementById("form-add-condo").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById("condo-nome").value.trim();
+            const cidade = document.getElementById("condo-cidade").value.trim();
+            const unidades = document.getElementById("condo-unidades").value.trim();
+            const btn = document.getElementById("btn-save-condo");
+
+            setButtonLoading(btn, true, "Salvar Condomínio", "Salvando...");
+            try {
+                await addDoc(collection(db, "condominios"), {
+                    nome,
+                    cidade,
+                    unidades: unidades ? Number(unidades) : null,
+                    criadoEm: serverTimestamp()
+                });
+                e.target.reset();
+                document.getElementById("condo-cidade").value = "Jacareí - SP";
+                await loadCondominios();
+                renderAdminDashboard();
+                showToast("Condomínio cadastrado com sucesso!", "success");
+            } catch (err) {
+                handleFirestoreError(err, "salvar o condomínio");
+            } finally {
+                setButtonLoading(btn, false, "Salvar Condomínio");
+            }
+        });
+
+        document.getElementById("form-add-doc").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const condominioId = document.getElementById("doc-condo").value;
+            const titulo = document.getElementById("doc-titulo").value.trim();
+            const categoria = document.getElementById("doc-categoria").value;
+            const url = normalizeUrl(document.getElementById("doc-url").value);
+
+            if (!condominioId) {
+                showToast("Cadastre e selecione um condomínio primeiro.", "error");
+                return;
+            }
+
+            const btn = document.getElementById("btn-save-doc");
+            setButtonLoading(btn, true, "Publicar Documento", "Publicando...");
+            try {
+                await addDoc(collection(db, "documentos"), {
+                    condominioId,
+                    titulo,
+                    categoria,
+                    url,
+                    criadoEm: serverTimestamp()
+                });
+                e.target.reset();
+                await loadDocumentos();
+                renderAdminDashboard();
+                showToast("Documento publicado com sucesso!", "success");
+            } catch (err) {
+                handleFirestoreError(err, "publicar o documento");
+            } finally {
+                setButtonLoading(btn, false, "Publicar Documento");
+            }
+        });
+
+        document.getElementById("form-add-fornecedor").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const condominioId = document.getElementById("forn-condo").value;
+            const nome = document.getElementById("forn-nome").value.trim();
+            const segmento = document.getElementById("forn-segmento").value;
+            const telefone = document.getElementById("forn-telefone").value.trim();
+            const observacoes = document.getElementById("forn-obs").value.trim();
+
+            const btn = document.getElementById("btn-save-forn");
+            setButtonLoading(btn, true, "Salvar Fornecedor", "Salvando...");
+            try {
+                await addDoc(collection(db, "fornecedores"), {
+                    condominioId,
+                    nome,
+                    segmento,
+                    telefone,
+                    observacoes,
+                    criadoEm: serverTimestamp()
+                });
+                e.target.reset();
+                await loadFornecedores();
+                renderAdminDashboard();
+                showToast("Fornecedor cadastrado com sucesso!", "success");
+            } catch (err) {
+                handleFirestoreError(err, "salvar o fornecedor");
+            } finally {
+                setButtonLoading(btn, false, "Salvar Fornecedor");
+            }
+        });
+
+        document.getElementById("admin-doc-filter").addEventListener("change", renderAdminDocsList);
+        document.getElementById("member-condo-filter").addEventListener("change", renderMemberView);
+
+        document.getElementById("admin-view").addEventListener("click", async (e) => {
+            const delCondoBtn = e.target.closest("[data-delete-condo]");
+            if (delCondoBtn) {
+                const ok = await askConfirm("Excluir Condomínio", "Tem certeza que deseja excluir este condomínio?");
+                if (!ok) return;
+                try {
+                    await deleteDoc(doc(db, "condominios", delCondoBtn.dataset.deleteCondo));
+                    await loadCondominios();
+                    renderAdminDashboard();
+                    showToast("Condomínio excluído.", "info");
+                } catch (err) {
+                    handleFirestoreError(err, "excluir o condomínio");
+                }
+                return;
+            }
+
+            const delDocBtn = e.target.closest("[data-delete-doc]");
+            if (delDocBtn) {
+                const ok = await askConfirm("Excluir Documento", "Deseja remover este documento do portal?");
+                if (!ok) return;
+                try {
+                    await deleteDoc(doc(db, "documentos", delDocBtn.dataset.deleteDoc));
+                    await loadDocumentos();
+                    renderAdminDashboard();
+                    showToast("Documento excluído.", "info");
+                } catch (err) {
+                    handleFirestoreError(err, "excluir o documento");
+                }
+                return;
+            }
+
+            const delFornBtn = e.target.closest("[data-delete-forn]");
+            if (delFornBtn) {
+                const ok = await askConfirm("Excluir Fornecedor", "Deseja remover esta empresa da lista de fornecedores?");
+                if (!ok) return;
+                try {
+                    await deleteDoc(doc(db, "fornecedores", delFornBtn.dataset.deleteForn));
+                    await loadFornecedores();
+                    renderAdminDashboard();
+                    showToast("Fornecedor excluído.", "info");
+                } catch (err) {
+                    handleFirestoreError(err, "excluir o fornecedor");
+                }
+                return;
+            }
+
+            const statusBtn = e.target.closest("[data-toggle-status]");
+            if (statusBtn) {
+                const uid = statusBtn.dataset.toggleStatus;
+                const nextStatus = statusBtn.dataset.currentStatus === "aprovado" ? "pendente" : "aprovado";
+                try {
+                    await updateDoc(doc(db, "usuarios", uid), { status: nextStatus });
+                    await loadUsuarios();
+                    renderAdminDashboard();
+                    showToast(nextStatus === "aprovado" ? "Acesso aprovado com sucesso!" : "Acesso bloqueado.", "success");
+                } catch (err) {
+                    handleFirestoreError(err, "atualizar o status do usuário");
+                }
+                return;
+            }
+
+            const delUserBtn = e.target.closest("[data-delete-user]");
+            if (delUserBtn) {
+                const ok = await askConfirm("Excluir Registro", "Deseja remover este cadastro da lista de usuários?");
+                if (!ok) return;
+                try {
+                    await deleteDoc(doc(db, "usuarios", delUserBtn.dataset.deleteUser));
+                    await loadUsuarios();
+                    renderAdminDashboard();
+                    showToast("Registro de usuário excluído.", "info");
+                } catch (err) {
+                    handleFirestoreError(err, "excluir o registro de usuário");
+                }
+            }
+        });
+
+        document.getElementById("admin-view").addEventListener("change", async (e) => {
+            const perfilSelect = e.target.closest("[data-user-perfil]");
+            if (perfilSelect) {
+                try {
+                    await updateDoc(doc(db, "usuarios", perfilSelect.dataset.userPerfil), { perfil: perfilSelect.value });
+                    await loadUsuarios();
+                    renderAdminDashboard();
+                    showToast("Perfil de acesso atualizado!", "success");
+                } catch (err) {
+                    handleFirestoreError(err, "atualizar o perfil do usuário");
+                }
+                return;
+            }
+
+            const condoSelect = e.target.closest("[data-user-condo]");
+            if (condoSelect) {
+                const condominioId = condoSelect.value;
+                const condominioNome = getCondoName(condominioId);
+                try {
+                    await updateDoc(doc(db, "usuarios", condoSelect.dataset.userCondo), {
+                        condominioId,
+                        condominioNome
+                    });
+                    await loadUsuarios();
+                    renderAdminDashboard();
+                    showToast("Condomínio do usuário atualizado!", "success");
+                } catch (err) {
+                    handleFirestoreError(err, "atualizar o condomínio do usuário");
+                }
+            }
+        });
+
+        document.getElementById("portal-year").textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
+```
+
+---
+
+### 3. Regras obrigatórias no Firebase Firestore (Console do Firebase → Firestore Database → Regras)
+
+Para que o cadastro de novos moradores e o painel administrativo funcionem sem erro `permission-denied`, confirme que as regras do seu Firestore estejam assim:
+
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email.lower() == 'cecilgestaocondominial@gmail.com';
+    }
+
+    function isApprovedUser() {
+      return request.auth != null &&
+             exists(/databases/$(database)/documents/usuarios/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.status == 'aprovado';
+    }
+
+    match /condominios/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /usuarios/{userId} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == userId);
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update, delete: if isAdmin();
+    }
+
+    match /documentos/{docId} {
+      allow read: if isAdmin() || isApprovedUser();
+      allow write: if isAdmin();
+    }
+
+    match /fornecedores/{docId} {
+      allow read: if isAdmin() || isApprovedUser();
+      allow write: if isAdmin();
+    }
+  }
+}
+```
