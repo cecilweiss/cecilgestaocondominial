@@ -44,9 +44,16 @@
         .hero-bg {
             background-color: #0B1F3A;
             background-image:
-                radial-gradient(circle at 82% 20%, rgba(197, 160, 89, 0.16) 0%, transparent 45%),
-                radial-gradient(circle at 12% 85%, rgba(19, 45, 82, 0.75) 0%, transparent 50%),
-                linear-gradient(135deg, #071426 0%, #0B1F3A 55%, #132D52 100%);
+                linear-gradient(90deg, rgba(7, 20, 38, 0.90) 0%, rgba(11, 31, 58, 0.72) 48%, rgba(11, 31, 58, 0.18) 78%, rgba(11, 31, 58, 0.08) 100%),
+                url('banner2.jpeg');
+            background-size: cover;
+            background-position: 72% center;
+            background-repeat: no-repeat;
+        }
+        @media (min-width: 768px) {
+            .hero-bg {
+            background-position: center center;
+            }
         }
 
         .btn-gold {
