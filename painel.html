@@ -59,6 +59,16 @@
             color: #D4B46E !important;
             border-color: #C5A059 !important;
         }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        #header-user-info:not(.hidden) {
+            display: flex;
+        }
+        #btn-logout:not(.hidden) {
+            display: inline-flex;
+        }
     </style>
 </head>
 <body class="font-sans text-[#1E293B] bg-surface min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-navy overflow-x-hidden">
