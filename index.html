@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cecil — Gestão Condominial. Síndico profissional Cecil Weiss atuante em Jacareí e Região (SP). Gestão técnica, transparente e próxima dos moradores.">
+    <meta name="description" content="Cecil — Gestão Condominial. Cecil Weiss, Síndico Profissional em Jacareí e Região (SP). Manutenção técnica preventiva, protocolos rigorosos de segurança e transparência financeira.">
     <title>Cecil — Gestão Condominial | Síndico Profissional em Jacareí e Região</title>
 
-    <!-- Google Fonts: Playfair Display (clássico/executivo) e Inter (leitura limpa) -->
+    <!-- Google Fonts: Playfair Display (títulos executivos) e Inter (textos limpos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -25,10 +25,10 @@
                         },
                         gold: {
                             DEFAULT: '#C5A059',
-                            light: '#E2C275',
+                            light: '#D4B46E',
                             dark: '#A3803E'
                         },
-                        surface: '#F8FAFC'
+                        surface: '#F8F9FA'
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -40,18 +40,22 @@
     </script>
 
     <style>
-        /* Fundo executivo sutil para a seção Hero */
+        /* Fundo executivo da seção Hero com imagem banner.jpg + overlay elegante e fallback gradiente */
         .hero-bg {
-            background-color: #071426;
+            background-color: #0B1F3A;
             background-image:
-                radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 15% 85%, rgba(19, 45, 82, 0.65) 0%, transparent 50%),
-                linear-gradient(135deg, #071426 0%, #0B1F3A 55%, #071426 100%);
+                linear-gradient(115deg, rgba(7, 20, 38, 0.94) 0%, rgba(11, 31, 58, 0.86) 52%, rgba(19, 45, 82, 0.65) 100%),
+                url('banner.jpg'),
+                radial-gradient(circle at 82% 20%, rgba(197, 160, 89, 0.18) 0%, transparent 45%),
+                linear-gradient(135deg, #071426 0%, #0B1F3A 55%, #132D52 100%);
+            background-size: cover;
+            background-position: center right;
+            background-repeat: no-repeat;
         }
 
         /* Botão dourado metálico */
         .btn-gold {
-            background: linear-gradient(135deg, #C5A059 0%, #E2C275 50%, #C5A059 100%);
+            background: linear-gradient(135deg, #C5A059 0%, #D4B46E 50%, #C5A059 100%);
             background-size: 200% auto;
             transition: background-position 0.35s ease, transform 0.2s ease, box-shadow 0.25s ease;
         }
@@ -61,11 +65,11 @@
             box-shadow: 0 10px 24px -6px rgba(197, 160, 89, 0.45);
         }
 
-        /* Animação sutil ao rolar a página */
+        /* Animação suave ao rolar a página */
         .reveal {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
         }
         .reveal.visible {
             opacity: 1;
@@ -73,52 +77,49 @@
         }
     </style>
 </head>
-<body class="font-sans text-slate-800 bg-white antialiased selection:bg-gold/30 selection:text-navy overflow-x-hidden">
+<body class="font-sans text-[#1E293B] bg-white antialiased selection:bg-gold/30 selection:text-navy overflow-x-hidden">
 
     <!-- ===================================================================== -->
     <!-- 1. CABEÇALHO FIXO (NAVBAR)                                            -->
     <!-- ===================================================================== -->
-    <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-navy-dark/95 backdrop-blur-md border-b border-gold/25 transition-shadow duration-300">
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-navy/95 backdrop-blur-md border-b border-gold/25 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Logotipo + Nome da Marca -->
+                <!-- Logotipo com logo.png e fallback SVG automático -->
                 <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
-                    <!--
-                        DICA PARA GITHUB PAGES:
-                        Quando subir a imagem do logotipo metalizado no seu repositório com o nome "logo.png",
-                        basta substituir todo o bloco <svg>...</svg> abaixo por:
-                        <img src="logo.png" alt="Cecil Gestão Condominial" class="h-12 w-auto object-contain">
-                    -->
-                    <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Cecil Gestão Condominial">
-                        <defs>
-                            <linearGradient id="goldGradNav" x1="0" y1="0" x2="100" y2="114" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#E2C275"/>
-                                <stop offset="50%" stop-color="#C5A059"/>
-                                <stop offset="100%" stop-color="#A3803E"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Escudo Externo -->
-                        <path d="M50 4L92 18V55C92 82 73 101 50 110C27 101 8 82 8 55V18L50 4Z" fill="#0B1F3A" stroke="url(#goldGradNav)" stroke-width="4"/>
-                        <!-- Escudo Interno -->
-                        <path d="M50 14L82 25V54C82 76 67 91 50 99C33 91 18 76 18 54V25L50 14Z" fill="#071426" stroke="#E2C275" stroke-width="1.8"/>
-                        <!-- Prédio 1 (Esquerda) -->
-                        <path d="M32 78V38L49 31V78H32Z" fill="url(#goldGradNav)"/>
-                        <path d="M49 31L55 35V78H49V31Z" fill="#E2C275"/>
-                        <!-- Janelas Prédio 1 -->
-                        <rect x="36" y="42" width="8" height="3" rx="0.5" fill="#071426"/>
-                        <rect x="36" y="49" width="8" height="3" rx="0.5" fill="#071426"/>
-                        <rect x="36" y="56" width="8" height="3" rx="0.5" fill="#071426"/>
-                        <rect x="36" y="63" width="8" height="3" rx="0.5" fill="#071426"/>
-                        <!-- Prédio 2 (Direita) -->
-                        <path d="M54 78V48L69 43V78H54Z" fill="#E2C275"/>
-                        <rect x="58" y="52" width="3" height="3.5" rx="0.5" fill="#071426"/>
-                        <rect x="63" y="52" width="3" height="3.5" rx="0.5" fill="#071426"/>
-                        <rect x="58" y="59" width="3" height="3.5" rx="0.5" fill="#071426"/>
-                        <rect x="63" y="59" width="3" height="3.5" rx="0.5" fill="#071426"/>
-                        <rect x="58" y="66" width="3" height="3.5" rx="0.5" fill="#071426"/>
-                        <rect x="63" y="66" width="3" height="3.5" rx="0.5" fill="#071426"/>
-                    </svg>
-
+                    <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                        <img
+                            src="logo.png"
+                            alt="Cecil Gestão Condominial"
+                            class="w-12 h-12 object-contain transition-transform duration-300 group-hover:scale-105"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+                        >
+                        <!-- Escudo SVG Executivo (Fallback automático caso logo.png não exista) -->
+                        <svg style="display:none;" class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Cecil Gestão Condominial">
+                            <defs>
+                                <linearGradient id="goldShieldNav" x1="0" y1="0" x2="100" y2="116" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#D4B46E"/>
+                                    <stop offset="50%" stop-color="#C5A059"/>
+                                    <stop offset="100%" stop-color="#A3803E"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M50 4L92 18V56C92 83 73 102 50 112C27 102 8 83 8 56V18L50 4Z" fill="#0B1F3A" stroke="url(#goldShieldNav)" stroke-width="4"/>
+                            <path d="M50 14L82 25V55C82 77 67 92 50 100C33 92 18 77 18 55V25L50 14Z" fill="#132D52" stroke="#D4B46E" stroke-width="1.6"/>
+                            <text x="50" y="34" text-anchor="middle" fill="#D4B46E" font-family="Georgia, serif" font-weight="bold" font-size="13" letter-spacing="1.5">CECIL</text>
+                            <path d="M31 82V46L48 40V82H31Z" fill="url(#goldShieldNav)"/>
+                            <rect x="35" y="49" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="35" y="56" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="35" y="63" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="35" y="70" width="8" height="3" rx="0.5" fill="#0B1F3A"/>
+                            <path d="M52 82V54L69 49V82H52Z" fill="#D4B46E"/>
+                            <rect x="56" y="57" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="62" y="57" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="56" y="64" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="62" y="64" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="56" y="71" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                            <rect x="62" y="71" width="3.5" height="3.5" rx="0.5" fill="#0B1F3A"/>
+                        </svg>
+                    </div>
                     <div class="leading-tight">
                         <div class="font-serif text-white font-bold tracking-wider text-lg sm:text-xl">CECIL</div>
                         <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-gold-light uppercase">Gestão Condominial</div>
@@ -126,17 +127,17 @@
                 </a>
 
                 <!-- Links Desktop -->
-                <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+                <nav class="hidden lg:flex items-center gap-6" aria-label="Navegação principal">
                     <a href="#inicio" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Início</a>
-                    <a href="#atuacao" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Atuação</a>
+                    <a href="#atuacao" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Áreas de Atuação</a>
                     <a href="#trajetoria" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Trajetória</a>
-                    <a href="#juridico" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Assessoria Jurídica</a>
+                    <a href="#juridico" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Jurídico</a>
                     <a href="#contato" class="text-sm font-medium text-slate-200 hover:text-gold-light transition-colors">Contato</a>
-                    <a href="#area-morador" class="btn-gold text-navy-dark font-bold text-sm px-5 py-2.5 rounded-xl shadow-md inline-flex items-center gap-2">
+                    <a href="painel.html" class="btn-gold text-navy-dark font-bold text-sm px-5 py-2.5 rounded-xl shadow-md inline-flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                         </svg>
-                        Área do Morador
+                        Portal do Condomínio
                     </a>
                 </nav>
 
@@ -153,16 +154,16 @@
         </div>
 
         <!-- Menu Mobile Dropdown -->
-        <div id="mobile-menu" class="lg:hidden hidden bg-navy border-t border-gold/20">
+        <div id="mobile-menu" class="lg:hidden hidden bg-navy-light border-t border-gold/20">
             <div class="px-4 pt-3 pb-6 space-y-1.5">
-                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy-light hover:text-gold-light">Início</a>
-                <a href="#atuacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy-light hover:text-gold-light">Atuação</a>
-                <a href="#trajetoria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy-light hover:text-gold-light">Trajetória</a>
-                <a href="#juridico" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy-light hover:text-gold-light">Assessoria Jurídica</a>
-                <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy-light hover:text-gold-light">Contato</a>
+                <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy hover:text-gold-light">Início</a>
+                <a href="#atuacao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy hover:text-gold-light">Áreas de Atuação</a>
+                <a href="#trajetoria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy hover:text-gold-light">Trajetória</a>
+                <a href="#juridico" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy hover:text-gold-light">Jurídico</a>
+                <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-navy hover:text-gold-light">Contato</a>
                 <div class="pt-3">
-                    <a href="#area-morador" class="mobile-link btn-gold block text-center text-navy-dark font-bold px-5 py-3.5 rounded-xl shadow-md">
-                        Área do Morador
+                    <a href="painel.html" class="mobile-link btn-gold block text-center text-navy-dark font-bold px-5 py-3.5 rounded-xl shadow-md">
+                        Portal do Condomínio
                     </a>
                 </div>
             </div>
@@ -171,34 +172,29 @@
 
     <main>
         <!-- ===================================================================== -->
-        <!-- 2. HERO SECTION                                                       -->
+        <!-- 2. HERO SECTION (ALTO IMPACTO PARA CAPTAÇÃO DE CONDOMÍNIOS)           -->
         <!-- ===================================================================== -->
         <section id="inicio" class="hero-bg relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
-            <!-- Detalhes decorativos sutis -->
             <div class="absolute inset-0 pointer-events-none">
-                <div class="absolute top-0 right-0 w-1/2 h-full border-l border-gold/10 transform skew-x-12 translate-x-28 hidden lg:block"></div>
-                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"></div>
+                <div class="absolute top-0 right-0 w-1/2 h-full border-l border-gold/15 transform skew-x-12 translate-x-28 hidden lg:block"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="max-w-3xl">
-                    <!-- Selo Institucional -->
-                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-light/90 border border-gold/40 text-gold-light text-xs sm:text-sm font-medium tracking-wide mb-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-light/90 border border-gold/45 text-gold-light text-xs sm:text-sm font-medium tracking-wide mb-6 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-gold"></span>
-                        Síndico Profissional &bull; Jacareí e Região — SP
+                        Cecil Weiss &bull; Síndico Profissional &bull; Jacareí e Região — SP
                     </div>
 
-                    <!-- Título Principal -->
                     <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
-                        Gestão Condominial <span class="text-gold-light">Técnica, Transparente</span> e Próxima dos Moradores
+                        Cecil — <span class="text-gold-light">Gestão Condominial</span>
                     </h1>
 
-                    <!-- Subtítulo -->
-                    <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl">
-                        Conduzida por <strong class="text-white font-semibold">Cecil Weiss</strong> em Jacareí e Região. Unimos conhecimento prático em manutenção predial, protocolos sólidos de segurança e rigorosa transparência financeira para valorizar o patrimônio e garantir a tranquilidade das famílias.
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed mb-10 max-w-2xl">
+                        Síndico Profissional em Jacareí e região com foco em <strong class="text-white font-semibold">manutenção técnica preventiva</strong>, <strong class="text-white font-semibold">protocolos rigorosos de segurança</strong> e <strong class="text-white font-semibold">transparência financeira</strong>.
                     </p>
 
-                    <!-- Botões de Ação -->
                     <div class="flex flex-col sm:flex-row flex-wrap gap-3.5">
                         <a href="#contato" class="btn-gold inline-flex items-center justify-center gap-2 text-navy-dark font-bold px-7 py-4 rounded-xl text-sm sm:text-base shadow-lg">
                             Solicitar Proposta
@@ -207,15 +203,11 @@
                             </svg>
                         </a>
 
-                        <a href="https://wa.me/5512991782403?text=Ol%C3%A1%20Cecil%2C%20gostaria%20de%20conversar%20sobre%20gest%C3%A3o%20condominial." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm sm:text-base font-semibold text-white bg-emerald-700/90 hover:bg-emerald-600 border border-emerald-500/40 transition-all shadow-md">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12.031 2C6.491 2 2 6.491 2 12.031c0 1.766.462 3.49 1.339 5.008L2 22l5.093-1.335a9.97 9.97 0 004.938 1.307h.004c5.539 0 10.03-4.491 10.03-10.031C22.065 6.491 17.571 2 12.031 2zm5.828 14.172c-.246.693-1.439 1.326-1.992 1.409-.516.077-1.186.109-1.916-.122-.442-.14-.998-.327-1.716-.637-3.02-1.305-4.992-4.364-5.143-4.565-.15-.201-1.227-1.633-1.227-3.115 0-1.482.776-2.211 1.052-2.512.276-.301.602-.376.803-.376.201 0 .401.002.577.01.185.009.433-.07.677.517.251.603.853 2.085.928 2.235.075.151.125.327.025.527-.1.201-.15.327-.301.502-.15.176-.316.392-.451.527-.151.15-.308.313-.133.614.176.301.781 1.289 1.677 2.088 1.153 1.028 2.125 1.347 2.426 1.498.301.151.477.125.652-.075.176-.201.753-.879.954-1.18.201-.301.401-.251.677-.151.276.1 1.756.828 2.057.979.301.15.502.226.577.351.075.126.075.728-.171 1.421z"/>
+                        <a href="painel.html" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm sm:text-base font-semibold text-gold-light bg-navy-light/85 border border-gold/50 hover:bg-navy-light hover:border-gold transition-all shadow-md">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                             </svg>
-                            Falar no WhatsApp
-                        </a>
-
-                        <a href="#area-morador" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm sm:text-base font-medium text-gold-light border border-gold/45 hover:bg-navy-light hover:border-gold transition-all">
-                            Sou Morador
+                            Acessar Portal (Morador / Conselho / Admin)
                         </a>
                     </div>
                 </div>
@@ -223,7 +215,7 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 3. ÁREAS DE ATUAÇÃO                                                   -->
+        <!-- 3. ÁREAS DE ATUAÇÃO (3 CARDS EXECUTIVOS)                              -->
         <!-- ===================================================================== -->
         <section id="atuacao" class="py-20 sm:py-24 bg-surface">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -232,12 +224,12 @@
                     <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">Áreas de Atuação</h2>
                     <div class="w-20 h-1 bg-gold mx-auto rounded-full mb-5"></div>
                     <p class="text-slate-600 text-base sm:text-lg">
-                        Atuação executiva focada na preservação estrutural, segurança operacional e equilíbrio financeiro do condomínio.
+                        Condução executiva orientada à preservação do patrimônio, segurança operacional e equilíbrio das contas condominiais.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Card 1 -->
+                    <!-- Card 1: Engenharia e Manutenção Predial -->
                     <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col">
                         <div class="w-14 h-14 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-sm">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -246,12 +238,12 @@
                         </div>
                         <h3 class="font-serif text-2xl font-bold text-navy mb-4">Engenharia e Manutenção Predial</h3>
                         <p class="text-slate-600 leading-relaxed">
-                            Avaliação técnica de orçamentos, acompanhamento de obras e planejamento de manutenção preventiva para preservar o patrimônio e reduzir custos emergenciais.
+                            Formação em projetos hidráulicos, vivência em escritórios de engenharia e arquitetura, ex-projetista de manutenção no Grupo Gerdau (Siderúrgica Rio Grandense) e 4 anos como encarregado de obras na Secretaria de Higiene e Saúde da Prefeitura de São Paulo. Avaliação técnica de orçamentos, fiscalização de obras e manutenção preventiva.
                         </p>
                     </article>
 
-                    <!-- Card 2 -->
-                    <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col" style="transition-delay: 90ms;">
+                    <!-- Card 2: Segurança, Portaria e Convivência -->
+                    <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col" style="transition-delay: 80ms;">
                         <div class="w-14 h-14 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-sm">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -259,12 +251,12 @@
                         </div>
                         <h3 class="font-serif text-2xl font-bold text-navy mb-4">Segurança, Portaria e Convivência</h3>
                         <p class="text-slate-600 leading-relaxed">
-                            Protocolos rigorosos de controle de acesso, orientação contínua da equipe de portaria e mediação educada, firme e conciliadora de conflitos entre moradores.
+                            26 anos de atuação na segurança pública e 3 anos como supervisor e gerente operacional no setor de segurança privada atendendo diversos condomínios. Protocolos rigorosos de portaria, controle de acesso e mediação firme, educada e conciliadora.
                         </p>
                     </article>
 
-                    <!-- Card 3 -->
-                    <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col" style="transition-delay: 180ms;">
+                    <!-- Card 3: Gestão Administrativa e Financeira -->
+                    <article class="reveal bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 border-t-4 border-t-gold flex flex-col" style="transition-delay: 160ms;">
                         <div class="w-14 h-14 rounded-xl bg-navy text-gold-light flex items-center justify-center mb-6 shadow-sm">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -272,7 +264,7 @@
                         </div>
                         <h3 class="font-serif text-2xl font-bold text-navy mb-4">Gestão Administrativa e Financeira</h3>
                         <p class="text-slate-600 leading-relaxed">
-                            Prestação de contas transparente, cotações comparadas, controle orçamentário rigoroso e trabalho permanente em sintonia com o Conselho Fiscal.
+                            Experiência gerencial operacional e financeira no atendimento a múltiplos condomínios. Prestação de contas clara junto ao Conselho Fiscal, cotações comparadas, redução de desperdícios e comunicação direta com os moradores.
                         </p>
                     </article>
                 </div>
@@ -280,12 +272,11 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 4. TRAJETÓRIA PROFISSIONAL (CECIL WEISS)                              -->
+        <!-- 4. TRAJETÓRIA PROFISSIONAL & METODOLOGIA DE GESTÃO                    -->
         <!-- ===================================================================== -->
         <section id="trajetoria" class="py-20 sm:py-24 bg-white border-y border-slate-200/80">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                    <!-- Coluna Esquerda: Apresentação Executiva -->
                     <div class="lg:col-span-6 reveal">
                         <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Sobre o Síndico</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-6 leading-snug">
@@ -295,72 +286,110 @@
 
                         <div class="space-y-4 text-slate-600 text-base leading-relaxed">
                             <p>
-                                Gerir um condomínio com eficiência exige vivência prática em campo, disciplina operacional e rigor no controle dos recursos coletivos. Ao longo de uma carreira sólida nas áreas de engenharia, obras, segurança pública e gestão privada, <strong class="text-navy">Cecil Weiss</strong> reuniu a experiência necessária para conduzir rotinas condominiais com critério e serenidade.
+                                Administrar um condomínio exige visão técnica sobre obras e instalações, disciplina operacional na rotina de portaria e responsabilidade absoluta com os recursos coletivos. Ao longo de sua carreira, <strong class="text-navy">Cecil Weiss</strong> construiu uma vivência sólida em engenharia, obras públicas, segurança e gestão operacional.
                             </p>
                             <p>
-                                Com formação em sindicatura profissional e atuação dedicada em <strong class="text-navy">Jacareí e Região</strong>, o compromisso da gestão é honrar o que já funciona bem, atuar preventivamente nas manutenções e manter um canal aberto, respeitoso e transparente com o Conselho e os moradores.
+                                Com formação como <strong class="text-navy">Síndico Profissional</strong> e atuação em <strong class="text-navy">Jacareí e Região</strong>, o compromisso da gestão é valorizar o patrimônio, manter as contas organizadas e conduzir o diálogo com serenidade e transparência junto ao Conselho Fiscal e aos moradores.
                             </p>
                         </div>
 
                         <blockquote class="mt-8 pl-5 border-l-4 border-gold bg-surface p-5 rounded-r-xl">
                             <p class="font-serif italic text-navy text-lg">
-                                "Administrar um condomínio é zelar pelo patrimônio e pela tranquilidade das famílias com olhar técnico, transparência e respeito."
+                                "Organização, prevenção e diálogo transparente são a base para um condomínio seguro e valorizado."
                             </p>
                             <footer class="mt-2 text-sm font-semibold text-gold-dark">— Cecil Weiss, Síndico Profissional</footer>
                         </blockquote>
                     </div>
 
-                    <!-- Coluna Direita: Experiência Consolidada -->
+                    <!-- Linha do Tempo Vertical (4 Marcos da Carreira) -->
                     <div class="lg:col-span-6 reveal">
                         <div class="bg-navy rounded-2xl p-6 sm:p-8 lg:p-10 text-white shadow-xl relative overflow-hidden">
                             <div class="absolute top-0 right-0 w-44 h-44 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
                             <h3 class="font-serif text-xl sm:text-2xl font-bold text-gold-light mb-8">Experiência Consolidada</h3>
 
                             <div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-gold/30">
-                                <!-- Item 1 -->
                                 <div class="relative pl-9">
                                     <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-navy border-2 border-gold flex items-center justify-center">
                                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                                     </span>
                                     <div class="text-gold-light font-bold text-base sm:text-lg">Projetos Hidráulicos e Manutenção Industrial</div>
                                     <p class="text-slate-300 text-sm mt-1">
-                                        Formação em projetos hidráulicos, atuação em escritórios de engenharia e arquitetura, e experiência como projetista de manutenção na Siderúrgica Rio Grandense (Grupo Gerdau).
+                                        Formação em projetos hidráulicos, atuação em escritórios de engenharia e arquitetura e experiência como projetista de manutenção na Siderúrgica Rio Grandense (Grupo Gerdau).
                                     </p>
                                 </div>
 
-                                <!-- Item 2 -->
                                 <div class="relative pl-9">
                                     <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-navy border-2 border-gold flex items-center justify-center">
                                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                                     </span>
                                     <div class="text-gold-light font-bold text-base sm:text-lg">4 Anos como Encarregado de Obras</div>
                                     <p class="text-slate-300 text-sm mt-1">
-                                        Atuação na Secretaria de Higiene e Saúde da Prefeitura de São Paulo, coordenando obras, equipes técnicas e serviços de manutenção predial.
+                                        Atuação na Secretaria de Higiene e Saúde da Prefeitura de São Paulo, coordenando obras, equipes técnicas e serviços de manutenção.
                                     </p>
                                 </div>
 
-                                <!-- Item 3 -->
                                 <div class="relative pl-9">
                                     <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-navy border-2 border-gold flex items-center justify-center">
                                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                                     </span>
-                                    <div class="text-gold-light font-bold text-base sm:text-lg">26 Anos na Segurança Pública</div>
+                                    <div class="text-gold-light font-bold text-base sm:text-lg">26 Anos na Segurança Pública &amp; 3 Anos em Gestão Privada</div>
                                     <p class="text-slate-300 text-sm mt-1">
-                                        Profissional aposentado, trazendo disciplina, prevenção de riscos, gestão de crises e postura equilibrada na resolução de conflitos.
+                                        26 anos de atuação na segurança pública (hoje aposentado) e 3 anos como supervisor e gerente operacional e financeiro no setor de segurança privada atendendo múltiplos condomínios.
                                     </p>
                                 </div>
 
-                                <!-- Item 4 -->
                                 <div class="relative pl-9">
                                     <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-navy border-2 border-gold flex items-center justify-center">
                                         <span class="w-2 h-2 rounded-full bg-gold"></span>
                                     </span>
-                                    <div class="text-gold-light font-bold text-base sm:text-lg">3 Anos em Gerência Operacional e Financeira</div>
+                                    <div class="text-gold-light font-bold text-base sm:text-lg">Formação como Síndico Profissional</div>
                                     <p class="text-slate-300 text-sm mt-1">
-                                        Atuação como supervisor de segurança e gerente operacional e financeiro no setor de segurança privada, atendendo diversos condomínios, contratos e rotinas de portaria.
+                                        Capacitação dedicada à legislação condominial, gestão administrativa, mediação de conflitos e planejamento preventivo.
                                     </p>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metodologia de Gestão (4 Etapas) -->
+                <div class="mt-20 pt-16 border-t border-slate-200/80 reveal">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Como Trabalhamos</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2">Metodologia de Gestão</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-gold/60 transition-colors">
+                            <div class="text-gold-dark font-serif text-3xl font-bold mb-3">01</div>
+                            <h4 class="font-serif text-lg font-bold text-navy mb-2">Diagnóstico</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Vistoria técnica completa das áreas comuns, revisão de contratos vigentes, obrigações legais e situação financeira.
+                            </p>
+                        </div>
+
+                        <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-gold/60 transition-colors">
+                            <div class="text-gold-dark font-serif text-3xl font-bold mb-3">02</div>
+                            <h4 class="font-serif text-lg font-bold text-navy mb-2">Transparência</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Cotações comparadas para compras e serviços, relatórios claros e alinhamento constante com o Conselho Fiscal.
+                            </p>
+                        </div>
+
+                        <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-gold/60 transition-colors">
+                            <div class="text-gold-dark font-serif text-3xl font-bold mb-3">03</div>
+                            <h4 class="font-serif text-lg font-bold text-navy mb-2">Manutenção Preventiva</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Cronograma de revisões em sistemas hidráulicos, elétricos e estruturais para evitar reparos emergenciais custosos.
+                            </p>
+                        </div>
+
+                        <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-gold/60 transition-colors">
+                            <div class="text-gold-dark font-serif text-3xl font-bold mb-3">04</div>
+                            <h4 class="font-serif text-lg font-bold text-navy mb-2">Convivência</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Comunicação direta, protocolos de portaria bem definidos e mediação respeitosa e imparcial entre os moradores.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -368,62 +397,58 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 5. ASSESSORIA JURÍDICA PARCEIRA (CONFORMIDADE SÓBRIA OAB)             -->
+        <!-- 5. ASSESSORIA JURÍDICA PARCEIRA                                       -->
         <!-- ===================================================================== -->
         <section id="juridico" class="py-20 sm:py-24 bg-surface">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
-                        <!-- Lado Esquerdo: Identificação Institucional -->
                         <div class="lg:col-span-5 bg-navy text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden">
                             <div class="absolute -bottom-10 -right-10 w-44 h-44 bg-gold/10 rounded-full blur-2xl pointer-events-none"></div>
                             <div>
                                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-light border border-gold/35 text-gold-light text-xs font-semibold uppercase tracking-wider mb-6">
-                                    Apoio Jurídico Parceiro
+                                    Assessoria Jurídica Parceira
                                 </div>
                                 <div class="w-14 h-14 rounded-xl bg-navy-light border border-gold/35 text-gold-light flex items-center justify-center mb-6">
-                                    <!-- Ícone Balança / Direito -->
                                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
                                     </svg>
                                 </div>
                                 <h2 class="font-serif text-3xl font-bold text-white mb-2">Dr. Henrique Barbosa</h2>
-                                <p class="text-gold-light font-medium tracking-wide uppercase text-sm">Advogado &bull; Direito Condominial</p>
+                                <p class="text-gold-light font-medium tracking-wide uppercase text-sm">Advogado &bull; Demandas Condominiais</p>
                             </div>
 
                             <div class="mt-8 pt-6 border-t border-gold/20 text-xs text-slate-300 leading-relaxed">
-                                Atendimento jurídico prestado de forma independente pelo advogado parceiro, em estrita observância às normas da Ordem dos Advogados do Brasil (OAB).
+                                * Serviços jurídicos prestados de forma independente, em conformidade com o Código de Ética e Disciplina da OAB.
                             </div>
                         </div>
 
-                        <!-- Lado Direito: Escopo Consultivo e Contatos -->
                         <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
-                            <span class="text-gold-dark font-semibold text-xs uppercase tracking-[0.2em]">Respaldo Legal Preventivo</span>
-                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2 mb-4">Assessoria Jurídica Parceira</h3>
+                            <span class="text-gold-dark font-semibold text-xs uppercase tracking-[0.2em]">Respaldo Legal</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2 mb-4">Apoio Jurídico Especializado</h3>
                             <p class="text-slate-600 leading-relaxed mb-6">
-                                Para assegurar decisões seguras e conformidade com o Código Civil e a legislação vigente, a gestão conta com apoio jurídico consultivo e preventivo voltado às demandas condominiais.
+                                Orientação jurídica especializada para demandas condominiais, assegurando respaldo legal nas decisões da gestão, atualização de normas internas e prevenção de passivos.
                             </p>
 
                             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8 text-sm text-slate-700">
                                 <li class="flex items-start gap-2.5">
                                     <span class="w-5 h-5 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
-                                    <span>Atualização de Regimento Interno e Convenção</span>
+                                    <span>Revisão de Regimento Interno e Convenção</span>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <span class="w-5 h-5 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
-                                    <span>Cobrança e gestão jurídica de inadimplência</span>
+                                    <span>Gestão jurídica de inadimplência</span>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <span class="w-5 h-5 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
-                                    <span>Respaldo legal em assembleias e atas</span>
+                                    <span>Orientação em assembleias e atas</span>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <span class="w-5 h-5 rounded-full bg-gold/20 text-gold-dark flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
-                                    <span>Análise preventiva de contratos e notificações</span>
+                                    <span>Análise preventiva de contratos</span>
                                 </li>
                             </ul>
 
-                            <!-- Botões de Contato Direto do Advogado -->
                             <div class="flex flex-col sm:flex-row gap-3.5">
                                 <a href="https://wa.me/5512991883380?text=Ol%C3%A1%20Dr.%20Henrique%20Barbosa%2C%20encontrei%20seu%20contato%20pelo%20site%20da%20Cecil%20Gest%C3%A3o%20Condominial." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors shadow-sm">
                                     <svg class="w-4 h-4 fill-current text-gold-light" viewBox="0 0 24 24" aria-hidden="true">
@@ -446,302 +471,107 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- 6. ÁREA DO MORADOR (CANAL EXCLUSIVO — SEM SENHA / PRONTO P/ GITHUB)   -->
-        <!-- ===================================================================== -->
-        <section id="area-morador" class="py-20 sm:py-24 bg-white border-t border-slate-200/80">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Cabeçalho -->
-                <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-                    <span class="text-gold-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Atendimento ao Condômino</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">Área do Morador</h2>
-                    <div class="w-20 h-1 bg-gold mx-auto rounded-full mb-5"></div>
-                    <p class="text-slate-600 text-base sm:text-lg">
-                        Selecione o seu condomínio para enviar ocorrências, falar diretamente com o síndico ou consultar documentos oficiais.
-                    </p>
-                </div>
-
-                <!-- Seletor de Condomínio -->
-                <div class="max-w-md mx-auto mb-10 reveal">
-                    <label for="condo-selector" class="block text-xs font-semibold uppercase tracking-wider text-navy mb-2 text-center">
-                        Condomínio Selecionado
-                    </label>
-                    <select id="condo-selector" class="w-full px-4 py-3.5 rounded-xl border-2 border-gold/60 bg-surface text-navy font-semibold text-base focus:outline-none focus:ring-2 focus:ring-gold/40 shadow-sm">
-                        <option value="san-paul" selected>Residencial San Paul — Jacareí/SP</option>
-                        <!-- Para adicionar novos condomínios no futuro, basta incluir novas <option> aqui e no objeto CONDOS no JavaScript -->
-                    </select>
-                </div>
-
-                <!-- Painel do Condomínio Selecionado -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Coluna Esquerda: Formulário de Ocorrências e Mensagens -->
-                    <div class="lg:col-span-7 reveal bg-surface rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm">
-                        <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-4 border-b border-slate-200">
-                            <div>
-                                <h3 class="font-serif text-2xl font-bold text-navy">Ocorrências e Mensagens ao Síndico</h3>
-                                <p class="text-sm text-slate-500 mt-0.5">Canal direto para moradores do <strong id="condo-name-label" class="text-navy">Residencial San Paul</strong></p>
-                            </div>
-                        </div>
-
-                        <form id="resident-form" class="space-y-4" novalidate>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="morador-nome" class="block text-sm font-semibold text-navy mb-1.5">Seu Nome *</label>
-                                    <input type="text" id="morador-nome" required placeholder="Nome completo" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label for="morador-apto" class="block text-sm font-semibold text-navy mb-1.5">Apartamento / Bloco *</label>
-                                    <input type="text" id="morador-apto" required placeholder="Ex.: Apto 24 - Bloco B" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="morador-assunto" class="block text-sm font-semibold text-navy mb-1.5">Assunto *</label>
-                                <select id="morador-assunto" required class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
-                                    <option value="Manutenção">Manutenção</option>
-                                    <option value="Portaria/Segurança">Portaria / Segurança</option>
-                                    <option value="Reserva Salão de Festas">Reserva Salão de Festas</option>
-                                    <option value="Sugestão/Reclamação">Sugestão / Reclamação</option>
-                                    <option value="Financeiro">Financeiro</option>
-                                    <option value="Outros">Outros</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label for="morador-mensagem" class="block text-sm font-semibold text-navy mb-1.5">Mensagem *</label>
-                                <textarea id="morador-mensagem" rows="4" required placeholder="Descreva sua solicitação, ocorrência ou sugestão..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm resize-y"></textarea>
-                            </div>
-
-                            <!-- Avisos de validação/sucesso -->
-                            <div id="resident-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-                                Por favor, preencha seu nome, apartamento/bloco e a mensagem.
-                            </div>
-                            <div id="resident-success" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
-                                <span id="resident-success-text"></span>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                                <button type="submit" data-channel="whatsapp" class="btn-gold w-full py-3.5 px-5 rounded-xl text-navy-dark font-bold text-sm shadow-md flex items-center justify-center gap-2">
-                                    Enviar pelo WhatsApp
-                                </button>
-                                <button type="submit" data-channel="email" class="w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors shadow-md flex items-center justify-center gap-2">
-                                    Enviar por E-mail
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Coluna Direita: Botão Rápido WhatsApp + Mural de Documentos -->
-                    <div class="lg:col-span-5 space-y-6 reveal">
-                        <!-- Card WhatsApp Rápido -->
-                        <div class="bg-navy text-white rounded-2xl p-6 sm:p-7 shadow-md border border-gold/25">
-                            <h3 class="font-serif text-xl font-bold text-gold-light mb-2">Atendimento Rápido via WhatsApp</h3>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-5">
-                                Prefere falar diretamente pelo WhatsApp Business da administração? Clique abaixo com a identificação do condomínio já preenchida.
-                            </p>
-                            <a id="quick-resident-wa" href="https://wa.me/5512991782403?text=Ol%C3%A1%20Cecil%2C%20sou%20morador%20do%20Residencial%20San%20Paul%20(Apto%20___)%20e%20gostaria%20de%20falar%20com%20a%20administra%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors shadow-md">
-                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12.031 2C6.491 2 2 6.491 2 12.031c0 1.766.462 3.49 1.339 5.008L2 22l5.093-1.335a9.97 9.97 0 004.938 1.307h.004c5.539 0 10.03-4.491 10.03-10.031C22.065 6.491 17.571 2 12.031 2zm5.828 14.172c-.246.693-1.439 1.326-1.992 1.409-.516.077-1.186.109-1.916-.122-.442-.14-.998-.327-1.716-.637-3.02-1.305-4.992-4.364-5.143-4.565-.15-.201-1.227-1.633-1.227-3.115 0-1.482.776-2.211 1.052-2.512.276-.301.602-.376.803-.376.201 0 .401.002.577.01.185.009.433-.07.677.517.251.603.853 2.085.928 2.235.075.151.125.327.025.527-.1.201-.15.327-.301.502-.15.176-.316.392-.451.527-.151.15-.308.313-.133.614.176.301.781 1.289 1.677 2.088 1.153 1.028 2.125 1.347 2.426 1.498.301.151.477.125.652-.075.176-.201.753-.879.954-1.18.201-.301.401-.251.677-.151.276.1 1.756.828 2.057.979.301.15.502.226.577.351.075.126.075.728-.171 1.421z"/>
-                                </svg>
-                                WhatsApp — Morador San Paul
-                            </a>
-                        </div>
-
-                        <!-- Mural de Documentos e Transparência -->
-                        <div class="bg-surface rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-sm">
-                            <h3 class="font-serif text-xl font-bold text-navy mb-1">Mural de Documentos e Transparência</h3>
-                            <p class="text-xs text-slate-500 mb-5">Acesso rápido aos arquivos oficiais no Google Drive</p>
-
-                            <!--
-                                DICA PARA CONFIGURAR OS LINKS DO GOOGLE DRIVE:
-                                No seu Google Drive (cecilgestaocondominial@gmail.com), clique com o botão direito
-                                em cada pasta -> Compartilhar -> "Qualquer pessoa com o link (Leitor)".
-                                Depois cole cada link no atributo href="" dos 3 cards abaixo (substituindo "#").
-                            -->
-                            <div class="space-y-3">
-                                <a href="#" data-doc-name="Regimento Interno" class="doc-link flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 hover:border-gold hover:shadow-sm transition-all group">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center group-hover:bg-navy group-hover:text-gold-light transition-colors">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <div class="font-semibold text-sm text-navy">Regimento Interno</div>
-                                            <div class="text-xs text-slate-500">Normas e regras de convivência</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-semibold text-gold-dark group-hover:translate-x-0.5 transition-transform">Abrir &rarr;</span>
-                                </a>
-
-                                <a href="#" data-doc-name="Comunicados Oficiais" class="doc-link flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 hover:border-gold hover:shadow-sm transition-all group">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center group-hover:bg-navy group-hover:text-gold-light transition-colors">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <div class="font-semibold text-sm text-navy">Comunicados Oficiais</div>
-                                            <div class="text-xs text-slate-500">Avisos, obras e informes da gestão</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-semibold text-gold-dark group-hover:translate-x-0.5 transition-transform">Abrir &rarr;</span>
-                                </a>
-
-                                <a href="#" data-doc-name="Prestações de Contas" class="doc-link flex items-center justify-between p-4 rounded-xl bg-white border border-slate-200 hover:border-gold hover:shadow-sm transition-all group">
-                                    <div class="flex items-center gap-3">
-                                        <span class="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center group-hover:bg-navy group-hover:text-gold-light transition-colors">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                            </svg>
-                                        </span>
-                                        <div>
-                                            <div class="font-semibold text-sm text-navy">Prestações de Contas</div>
-                                            <div class="text-xs text-slate-500">Balancetes e relatórios mensais</div>
-                                        </div>
-                                    </div>
-                                    <span class="text-xs font-semibold text-gold-dark group-hover:translate-x-0.5 transition-transform">Abrir &rarr;</span>
-                                </a>
-                            </div>
-
-                            <!-- Aviso discreto caso o link do Drive ainda não tenha sido colado -->
-                            <div id="doc-notice" class="hidden mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- 7. CONTATO E SOLICITAÇÃO DE PROPOSTA                                  -->
+        <!-- 6. CONTATO / SOLICITAR PROPOSTA (NOVOS CONDOMÍNIOS)                   -->
         <!-- ===================================================================== -->
         <section id="contato" class="py-20 sm:py-24 bg-navy text-white relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-navy via-gold to-navy"></div>
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl"></div>
+            </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    <!-- Informações de Contato -->
+                    <!-- Informações Diretas -->
                     <div class="lg:col-span-5 reveal">
-                        <span class="text-gold-light font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Atendimento Profissional</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Contato e Propostas</h2>
+                        <span class="text-gold-light font-semibold text-xs sm:text-sm uppercase tracking-[0.2em]">Novos Condomínios</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Solicitar Proposta</h2>
                         <div class="w-16 h-1 bg-gold rounded-full mb-6"></div>
                         <p class="text-slate-300 leading-relaxed mb-8">
-                            Para conselhos, síndicos em transição ou condomínios em busca de uma gestão técnica e transparente em Jacareí e Região, entre em contato diretamente.
+                            Conselheiro, morador ou administradora buscando um Síndico Profissional em Jacareí e Região? Entre em contato para agendarmos uma conversa e apresentar uma proposta sob medida.
                         </p>
 
-                        <div class="space-y-5">
-                            <!-- Telefone / WhatsApp -->
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-navy-light border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="space-y-4">
+                            <a href="https://wa.me/5512991782403?text=Ol%C3%A1%20Cecil%2C%20gostaria%20de%20solicitar%20uma%20proposta%20de%20gest%C3%A3o%20condominial." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-light/80 border border-gold/25 hover:border-gold transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center text-gold-light shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
                                     </svg>
                                 </div>
                                 <div>
-                                    <div class="text-xs uppercase tracking-wider text-gold-light font-semibold">Telefone / WhatsApp Oficial</div>
-                                    <a href="tel:+5512991782403" class="text-white hover:text-gold-light transition-colors font-medium text-base mt-0.5 block">
-                                        (12) 99178-2403
-                                    </a>
+                                    <div class="text-xs uppercase tracking-wider text-gold-light font-semibold">Telefone / WhatsApp</div>
+                                    <div class="text-base font-bold text-white">(12) 99178-2403</div>
                                 </div>
-                            </div>
+                            </a>
 
-                            <!-- E-mail -->
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-navy-light border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <a href="mailto:cecilgestaocondominial@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-navy-light/80 border border-gold/25 hover:border-gold transition-colors">
+                                <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center text-gold-light shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                     </svg>
                                 </div>
-                                <div>
+                                <div class="min-w-0">
                                     <div class="text-xs uppercase tracking-wider text-gold-light font-semibold">E-mail Oficial</div>
-                                    <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-                                        <a href="mailto:cecilgestaocondominial@gmail.com" class="text-white hover:text-gold-light transition-colors break-all font-medium">
-                                            cecilgestaocondominial@gmail.com
-                                        </a>
-                                        <button type="button" id="copy-email-btn" class="text-xs px-2.5 py-1 rounded bg-navy-light border border-gold/35 text-gold-light hover:bg-gold hover:text-navy-dark transition-colors">
-                                            Copiar
-                                        </button>
-                                    </div>
+                                    <div class="text-sm sm:text-base font-bold text-white truncate">cecilgestaocondominial@gmail.com</div>
                                 </div>
-                            </div>
+                            </a>
 
-                            <!-- Horário -->
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-navy-light border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <div class="text-xs uppercase tracking-wider text-gold-light font-semibold">Horário de Atendimento</div>
-                                    <div class="text-white font-medium mt-0.5">Segunda a sexta, das 9h às 17h</div>
-                                    <div class="text-slate-400 text-xs mt-0.5">Emergências: atendimento imediato</div>
-                                </div>
-                            </div>
-
-                            <!-- Região -->
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-navy-light border border-gold/30 flex items-center justify-center text-gold-light shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-navy-light/50 border border-gold/15">
+                                <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center text-gold-light shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                                     </svg>
                                 </div>
                                 <div>
-                                    <div class="text-xs uppercase tracking-wider text-gold-light font-semibold">Região de Atuação</div>
-                                    <div class="text-white font-medium mt-0.5">Jacareí e Região — SP</div>
+                                    <div class="text-xs uppercase tracking-wider text-gold-light font-semibold">Região de Atendimento</div>
+                                    <div class="text-base font-bold text-white">Jacareí e Vale do Paraíba — SP</div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Formulário de Proposta -->
-                    <div class="lg:col-span-7 reveal">
-                        <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl border-t-4 border-gold">
-                            <h3 class="font-serif text-2xl font-bold text-navy mb-2">Solicitar Proposta de Sindicatura</h3>
-                            <p class="text-slate-600 text-sm mb-6">
-                                Preencha os dados do seu condomínio e escolha enviar diretamente pelo WhatsApp ou por E-mail.
-                            </p>
+                    <div class="lg:col-span-7 reveal bg-white text-navy rounded-2xl p-6 sm:p-8 shadow-2xl">
+                        <h3 class="font-serif text-2xl font-bold text-navy mb-2">Envie os dados do seu condomínio</h3>
+                        <p class="text-sm text-slate-600 mb-6">Preencha abaixo e escolha enviar a solicitação pelo WhatsApp ou por E-mail.</p>
 
-                            <form id="proposal-form" class="space-y-4" novalidate>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label for="prop-nome" class="block text-sm font-semibold text-navy mb-1.5">Seu Nome *</label>
-                                        <input type="text" id="prop-nome" required placeholder="Ex.: Maria Oliveira" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
-                                    </div>
-                                    <div>
-                                        <label for="prop-condominio" class="block text-sm font-semibold text-navy mb-1.5">Nome do Condomínio *</label>
-                                        <input type="text" id="prop-condominio" required placeholder="Ex.: Residencial..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
-                                    </div>
-                                </div>
-
+                        <form id="proposta-form" class="space-y-4" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="prop-unidades" class="block text-sm font-semibold text-navy mb-1.5">Quantidade de Unidades (aprox.) *</label>
-                                    <input type="number" id="prop-unidades" min="1" required placeholder="Ex.: 60" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm">
+                                    <label for="prop-nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Seu Nome *</label>
+                                    <input type="text" id="prop-nome" required placeholder="Nome completo" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
                                 </div>
-
                                 <div>
-                                    <label for="prop-mensagem" class="block text-sm font-semibold text-navy mb-1.5">Mensagem *</label>
-                                    <textarea id="prop-mensagem" rows="4" required placeholder="Conte brevemente sobre o condomínio e suas principais necessidades..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold focus:ring-2 focus:ring-gold/30 outline-none text-sm resize-y"></textarea>
+                                    <label for="prop-condo" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nome do Condomínio *</label>
+                                    <input type="text" id="prop-condo" required placeholder="Ex.: Residencial..." class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
                                 </div>
+                            </div>
 
-                                <div id="prop-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-                                    Por favor, preencha todos os campos obrigatórios antes de enviar.
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="prop-unidades" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nº de Unidades</label>
+                                    <input type="text" id="prop-unidades" placeholder="Ex.: 60 apartamentos" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
                                 </div>
-                                <div id="prop-success" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm">
-                                    <span id="prop-success-text"></span>
+                                <div>
+                                    <label for="prop-cidade" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Cidade</label>
+                                    <input type="text" id="prop-cidade" value="Jacareí - SP" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
                                 </div>
+                            </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                                    <button type="submit" data-channel="whatsapp" class="btn-gold w-full py-3.5 px-5 rounded-xl text-navy-dark font-bold text-sm shadow-md">
-                                        Enviar via WhatsApp
-                                    </button>
-                                    <button type="submit" data-channel="email" class="w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors shadow-md">
-                                        Enviar por E-mail
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                            <div>
+                                <label for="prop-mensagem" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Necessidades Principais *</label>
+                                <textarea id="prop-mensagem" rows="3" required placeholder="Conte brevemente sobre o momento atual do condomínio ou data da próxima assembleia..." class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none resize-y"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button type="button" id="btn-prop-whatsapp" class="btn-gold flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-navy-dark font-bold text-sm shadow-md">
+                                    Solicitar via WhatsApp
+                                </button>
+                                <button type="button" id="btn-prop-email" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors">
+                                    Solicitar via E-mail
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -749,344 +579,169 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- 8. RODAPÉ INSTITUCIONAL                                               -->
+    <!-- 7. RODAPÉ (FOOTER)                                                    -->
     <!-- ===================================================================== -->
-    <footer class="bg-navy-dark text-slate-400 border-t border-gold/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                <!-- Logotipo Rodapé -->
-                <div class="flex items-center gap-3">
-                    <!--
-                        DICA PARA GITHUB PAGES:
-                        Você também pode substituir este SVG por:
-                        <img src="logo.png" alt="Cecil Gestão Condominial" class="h-10 w-auto object-contain">
-                    -->
-                    <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 114" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M50 4L92 18V55C92 82 73 101 50 110C27 101 8 82 8 55V18L50 4Z" fill="#0B1F3A" stroke="#C5A059" stroke-width="4"/>
-                        <path d="M50 14L82 25V54C82 76 67 91 50 99C33 91 18 76 18 54V25L50 14Z" fill="#071426" stroke="#E2C275" stroke-width="1.8"/>
-                        <path d="M32 78V38L49 31V78H32Z" fill="#C5A059"/>
-                        <path d="M54 78V48L69 43V78H54Z" fill="#E2C275"/>
-                    </svg>
-                    <div>
-                        <div class="font-serif text-white font-bold tracking-wider text-base">CECIL</div>
-                        <div class="text-[10px] tracking-[0.2em] text-gold-light uppercase">Gestão Condominial</div>
-                    </div>
+    <footer class="bg-navy-dark text-slate-400 border-t border-gold/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="font-serif text-white font-bold text-lg tracking-wider">CECIL — GESTÃO CONDOMINIAL</div>
+                    <p class="text-xs text-slate-400 mt-1">Cecil Weiss &bull; Síndico Profissional &bull; Jacareí - SP</p>
                 </div>
 
-                <!-- Links -->
-                <div class="flex flex-wrap gap-x-5 gap-y-2 md:justify-center text-sm">
+                <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium">
                     <a href="#inicio" class="hover:text-gold-light transition-colors">Início</a>
-                    <a href="#atuacao" class="hover:text-gold-light transition-colors">Atuação</a>
+                    <a href="#atuacao" class="hover:text-gold-light transition-colors">Áreas de Atuação</a>
                     <a href="#trajetoria" class="hover:text-gold-light transition-colors">Trajetória</a>
                     <a href="#juridico" class="hover:text-gold-light transition-colors">Jurídico</a>
-                    <a href="#area-morador" class="hover:text-gold-light transition-colors">Área do Morador</a>
                     <a href="#contato" class="hover:text-gold-light transition-colors">Contato</a>
-                </div>
-
-                <!-- Contatos -->
-                <div class="md:text-right text-sm space-y-1">
-                    <div><a href="tel:+5512991782403" class="text-slate-200 hover:text-gold-light transition-colors">(12) 99178-2403</a></div>
-                    <div><a href="mailto:cecilgestaocondominial@gmail.com" class="text-slate-300 hover:text-gold-light transition-colors break-all">cecilgestaocondominial@gmail.com</a></div>
-                    <div class="text-xs text-slate-500">Jacareí e Região — SP</div>
                 </div>
             </div>
 
-            <div class="mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
-                &copy; <span id="current-year"></span> Cecil — Gestão Condominial. Todos os direitos reservados.
+            <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>&copy; <span id="current-year">2026</span> Cecil — Gestão Condominial. Todos os direitos reservados.</div>
+                <a href="painel.html" class="text-slate-500 hover:text-gold-light transition-colors">
+                    Área Restrita / Painel Administrativo
+                </a>
             </div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- BOTÃO FLUTUANTE DISCRETO DO WHATSAPP                                  -->
+    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) — SUBSTITUI ALERT()                     -->
     <!-- ===================================================================== -->
-    <a href="https://wa.me/5512991782403?text=Ol%C3%A1%20Cecil%2C%20gostaria%20de%20falar%20com%20a%20Cecil%20Gest%C3%A3o%20Condominial." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp (12) 99178-2403" title="Falar no WhatsApp: (12) 99178-2403" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105 border-2 border-white/80">
-        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.031 2C6.491 2 2 6.491 2 12.031c0 1.766.462 3.49 1.339 5.008L2 22l5.093-1.335a9.97 9.97 0 004.938 1.307h.004c5.539 0 10.03-4.491 10.03-10.031C22.065 6.491 17.571 2 12.031 2zm5.828 14.172c-.246.693-1.439 1.326-1.992 1.409-.516.077-1.186.109-1.916-.122-.442-.14-.998-.327-1.716-.637-3.02-1.305-4.992-4.364-5.143-4.565-.15-.201-1.227-1.633-1.227-3.115 0-1.482.776-2.211 1.052-2.512.276-.301.602-.376.803-.376.201 0 .401.002.577.01.185.009.433-.07.677.517.251.603.853 2.085.928 2.235.075.151.125.327.025.527-.1.201-.15.327-.301.502-.15.176-.316.392-.451.527-.151.15-.308.313-.133.614.176.301.781 1.289 1.677 2.088 1.153 1.028 2.125 1.347 2.426 1.498.301.151.477.125.652-.075.176-.201.753-.879.954-1.18.201-.301.401-.251.677-.151.276.1 1.756.828 2.057.979.301.15.502.226.577.351.075.126.075.728-.171 1.421z"/>
-        </svg>
-    </a>
+    <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy text-white border border-gold/60 rounded-xl shadow-2xl px-5 py-3.5 flex items-center gap-3">
+            <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+            <p id="toast-message" class="text-sm font-medium"></p>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
-    <!-- SCRIPTS INTERATIVOS (100% ESTÁTICO PARA GITHUB PAGES)                 -->
+    <!-- SCRIPTS DA APLICAÇÃO                                                  -->
     <!-- ===================================================================== -->
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const CECIL_WHATSAPP = '5512991782403';
-            const CECIL_EMAIL = 'cecilgestaocondominial@gmail.com';
+        // Contatos oficiais da Cecil — Gestão Condominial
+        const CONTATO_OFICIAL = {
+            whatsappNumero: '5512991782403',
+            email: 'cecilgestaocondominial@gmail.com'
+        };
 
-            // 1. Ano atual no rodapé
+        // =====================================================================
+        // UTILITÁRIO DE NOTIFICAÇÃO (TOAST)
+        // =====================================================================
+        let toastTimer = null;
+        function showToast(mensagem, tipo = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastDot = document.getElementById('toast-dot');
+            if (!toast || !toastMessage) return;
+
+            toastMessage.textContent = mensagem;
+            toastDot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
+                tipo === 'error' ? 'bg-red-400' :
+                tipo === 'success' ? 'bg-emerald-400' : 'bg-gold'
+            );
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        // =====================================================================
+        // FORMULÁRIO DE SOLICITAÇÃO DE PROPOSTA (NOVOS CONDOMÍNIOS)
+        // =====================================================================
+        function validarEEnviarProposta(canal) {
+            const nome = document.getElementById('prop-nome').value.trim();
+            const condo = document.getElementById('prop-condo').value.trim();
+            const unidades = document.getElementById('prop-unidades').value.trim() || 'Não informado';
+            const cidade = document.getElementById('prop-cidade').value.trim() || 'Jacareí - SP';
+            const mensagem = document.getElementById('prop-mensagem').value.trim();
+
+            if (!nome || !condo || !mensagem) {
+                showToast('Por favor, informe seu nome, o nome do condomínio e a mensagem.', 'error');
+                return;
+            }
+
+            if (canal === 'whatsapp') {
+                const texto =
+                    `*Solicitação de Proposta — Síndico Profissional*\n` +
+                    `*Nome:* ${nome}\n` +
+                    `*Condomínio:* ${condo}\n` +
+                    `*Unidades:* ${unidades}\n` +
+                    `*Cidade:* ${cidade}\n\n` +
+                    `*Detalhes:*\n${mensagem}`;
+                window.open(`https://wa.me/${CONTATO_OFICIAL.whatsappNumero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
+                showToast('Abrindo WhatsApp com os dados da sua proposta...', 'success');
+            } else {
+                const subject = `Solicitação de Proposta — ${condo} (${cidade})`;
+                const body =
+                    `Nome: ${nome}\n` +
+                    `Condomínio: ${condo}\n` +
+                    `Unidades: ${unidades}\n` +
+                    `Cidade: ${cidade}\n\n` +
+                    `Detalhes:\n${mensagem}`;
+                window.location.href = `mailto:${CONTATO_OFICIAL.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                showToast('Abrindo seu aplicativo de e-mail...', 'success');
+            }
+        }
+
+        // =====================================================================
+        // INICIALIZAÇÃO GERAL DA PÁGINA
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ano dinâmico no rodapé
             const yearEl = document.getElementById('current-year');
             if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-            // 2. Menu Mobile
+            // Eventos do formulário de proposta
+            document.getElementById('btn-prop-whatsapp')?.addEventListener('click', () => validarEEnviarProposta('whatsapp'));
+            document.getElementById('btn-prop-email')?.addEventListener('click', () => validarEEnviarProposta('email'));
+
+            // Menu Mobile
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             const iconOpen = document.getElementById('icon-open');
             const iconClose = document.getElementById('icon-close');
 
-            if (menuBtn && mobileMenu) {
-                menuBtn.addEventListener('click', function () {
-                    const isHidden = mobileMenu.classList.toggle('hidden');
-                    menuBtn.setAttribute('aria-expanded', String(!isHidden));
-                    iconOpen.classList.toggle('hidden', !isHidden);
-                    iconClose.classList.toggle('hidden', isHidden);
-                });
+            menuBtn?.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+                menuBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
 
-                document.querySelectorAll('.mobile-link').forEach(function (link) {
-                    link.addEventListener('click', function () {
-                        mobileMenu.classList.add('hidden');
-                        menuBtn.setAttribute('aria-expanded', 'false');
-                        iconOpen.classList.remove('hidden');
-                        iconClose.classList.add('hidden');
-                    });
+            document.querySelectorAll('.mobile-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                    menuBtn.setAttribute('aria-expanded', 'false');
                 });
-            }
+            });
 
-            // 3. Animação sutil ao rolar (IntersectionObserver)
+            // Animação suave ao rolar (IntersectionObserver)
             const reveals = document.querySelectorAll('.reveal');
             if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('visible');
                             observer.unobserve(entry.target);
                         }
                     });
                 }, { threshold: 0.12 });
-                reveals.forEach(function (el) { observer.observe(el); });
+
+                reveals.forEach((el) => observer.observe(el));
             } else {
-                reveals.forEach(function (el) { el.classList.add('visible'); });
-            }
-
-            // 4. Botão copiar e-mail (compatível com iframes e GitHub Pages)
-            const copyBtn = document.getElementById('copy-email-btn');
-            if (copyBtn) {
-                copyBtn.addEventListener('click', function () {
-                    const tempInput = document.createElement('textarea');
-                    tempInput.value = CECIL_EMAIL;
-                    tempInput.setAttribute('readonly', '');
-                    tempInput.style.position = 'absolute';
-                    tempInput.style.left = '-9999px';
-                    document.body.appendChild(tempInput);
-                    tempInput.select();
-                    try {
-                        document.execCommand('copy');
-                        copyBtn.textContent = 'Copiado!';
-                        setTimeout(function () { copyBtn.textContent = 'Copiar'; }, 2200);
-                    } catch (err) {
-                        copyBtn.textContent = 'Erro';
-                    }
-                    document.body.removeChild(tempInput);
-                });
-            }
-
-            // 5. Configuração da Área do Morador (preparada para múltiplos condomínios)
-            const CONDOS = {
-                'san-paul': {
-                    name: 'Residencial San Paul',
-                    quickText: 'Olá Cecil, sou morador do Residencial San Paul (Apto ___) e gostaria de falar com a administração.'
-                }
-            };
-
-            const condoSelector = document.getElementById('condo-selector');
-            const condoNameLabel = document.getElementById('condo-name-label');
-            const quickResidentWa = document.getElementById('quick-resident-wa');
-
-            function getSelectedCondo() {
-                const key = condoSelector ? condoSelector.value : 'san-paul';
-                return CONDOS[key] || CONDOS['san-paul'];
-            }
-
-            if (condoSelector) {
-                condoSelector.addEventListener('change', function () {
-                    const condo = getSelectedCondo();
-                    if (condoNameLabel) condoNameLabel.textContent = condo.name;
-                    if (quickResidentWa) {
-                        quickResidentWa.href = 'https://wa.me/' + CECIL_WHATSAPP + '?text=' + encodeURIComponent(condo.quickText);
-                    }
-                });
-            }
-
-            // 6. Formulário da Área do Morador (WhatsApp ou E-mail)
-            const residentForm = document.getElementById('resident-form');
-            const residentError = document.getElementById('resident-error');
-            const residentSuccess = document.getElementById('resident-success');
-            const residentSuccessText = document.getElementById('resident-success-text');
-
-            if (residentForm) {
-                residentForm.addEventListener('submit', function (event) {
-                    event.preventDefault();
-
-                    const submitter = event.submitter;
-                    const channel = submitter && submitter.dataset.channel ? submitter.dataset.channel : 'whatsapp';
-                    const condo = getSelectedCondo();
-
-                    const nome = document.getElementById('morador-nome').value.trim();
-                    const apto = document.getElementById('morador-apto').value.trim();
-                    const assunto = document.getElementById('morador-assunto').value;
-                    const mensagem = document.getElementById('morador-mensagem').value.trim();
-
-                    if (!nome || !apto || !mensagem) {
-                        residentError.classList.remove('hidden');
-                        residentSuccess.classList.add('hidden');
-                        return;
-                    }
-
-                    residentError.classList.add('hidden');
-                    residentSuccess.classList.remove('hidden');
-
-                    const texto = [
-                        'Olá Cecil, mensagem via Área do Morador:',
-                        '',
-                        'Condomínio: ' + condo.name,
-                        'Morador: ' + nome,
-                        'Unidade: ' + apto,
-                        'Assunto: ' + assunto,
-                        '',
-                        'Mensagem:',
-                        mensagem
-                    ].join('\n');
-
-                    if (channel === 'whatsapp') {
-                        residentSuccessText.textContent = 'Abrindo o WhatsApp com sua mensagem pronta para envio.';
-                        window.open('https://wa.me/' + CECIL_WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener,noreferrer');
-                    } else {
-                        residentSuccessText.textContent = 'Abrindo seu aplicativo de e-mail para ' + CECIL_EMAIL + '.';
-                        const subject = '[' + condo.name + '] ' + assunto + ' — ' + apto;
-                        window.location.href = 'mailto:' + CECIL_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(texto);
-                    }
-                });
-            }
-
-            // 7. Aviso amigável nos links do Mural de Documentos caso o link do Drive ainda seja "#"
-            const docNotice = document.getElementById('doc-notice');
-            document.querySelectorAll('.doc-link').forEach(function (link) {
-                link.addEventListener('click', function (event) {
-                    if (link.getAttribute('href') === '#') {
-                        event.preventDefault();
-                        const docName = link.dataset.docName || 'Documento';
-                        if (docNotice) {
-                            docNotice.textContent = 'A pasta "' + docName + '" estará disponível assim que o link do Google Drive for vinculado pela administração.';
-                            docNotice.classList.remove('hidden');
-                        }
-                    }
-                });
-            });
-
-            // 8. Formulário de Solicitação de Proposta (WhatsApp ou E-mail)
-            const proposalForm = document.getElementById('proposal-form');
-            const propError = document.getElementById('prop-error');
-            const propSuccess = document.getElementById('prop-success');
-            const propSuccessText = document.getElementById('prop-success-text');
-
-            if (proposalForm) {
-                proposalForm.addEventListener('submit', function (event) {
-                    event.preventDefault();
-
-                    const submitter = event.submitter;
-                    const channel = submitter && submitter.dataset.channel ? submitter.dataset.channel : 'whatsapp';
-
-                    const nome = document.getElementById('prop-nome').value.trim();
-                    const condominio = document.getElementById('prop-condominio').value.trim();
-                    const unidades = document.getElementById('prop-unidades').value.trim();
-                    const mensagem = document.getElementById('prop-mensagem').value.trim();
-
-                    if (!nome || !condominio || !unidades || !mensagem) {
-                        propError.classList.remove('hidden');
-                        propSuccess.classList.add('hidden');
-                        return;
-                    }
-
-                    propError.classList.add('hidden');
-                    propSuccess.classList.remove('hidden');
-
-                    const corpo = [
-                        'Olá Cecil Weiss,',
-                        '',
-                        'Gostaria de solicitar uma proposta de gestão condominial.',
-                        '',
-                        'Nome: ' + nome,
-                        'Condomínio: ' + condominio,
-                        'Unidades (aprox.): ' + unidades,
-                        '',
-                        'Mensagem:',
-                        mensagem
-                    ].join('\n');
-
-                    if (channel === 'whatsapp') {
-                        propSuccessText.textContent = 'Abrindo o WhatsApp com os dados preenchidos para envio.';
-                        window.open('https://wa.me/' + CECIL_WHATSAPP + '?text=' + encodeURIComponent(corpo), '_blank', 'noopener,noreferrer');
-                    } else {
-                        propSuccessText.textContent = 'Abrindo seu aplicativo de e-mail para ' + CECIL_EMAIL + '.';
-                        const assunto = 'Solicitação de Proposta — ' + condominio;
-                        window.location.href = 'mailto:' + CECIL_EMAIL + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
-                    }
-                });
+                reveals.forEach((el) => el.classList.add('visible'));
             }
         });
     </script>
-
-<!-- CECIL GESTÃO CONDOMINIAL: PORTAL PRIVADO -->
-<style>
-#cg-access{position:fixed;left:20px;bottom:20px;z-index:80;background:#0B1F3A;color:#E2C275;border:1px solid #C5A059;border-radius:12px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #0003}
-#cg-modal{position:fixed;inset:0;z-index:100;background:#071426eF;display:none;overflow:auto;padding:24px}
-#cg-modal.open{display:block}#cg-panel{max-width:1050px;margin:3vh auto;background:#fff;color:#0B1F3A;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0005}
-.cg-input{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:10px 12px;margin:5px 0 12px;color:#0f172a}
-.cg-btn{background:#0B1F3A;color:#fff;padding:10px 15px;border-radius:9px;font-weight:600}.cg-gold{background:#C5A059;color:#071426}
-.cg-card{border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin:10px 0}.cg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.cg-tab{padding:8px 12px;border-bottom:2px solid transparent}.cg-tab.active{border-color:#C5A059;font-weight:700}
-@media(max-width:600px){#cg-panel{padding:16px;margin:0 auto}#cg-modal{padding:10px}}
-</style>
-<button id="cg-access" type="button">Área administrativa / Morador</button>
-<div id="cg-modal" aria-modal="true" role="dialog" aria-labelledby="cg-title">
- <div id="cg-panel">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="color:#A3803E;font-size:12px;font-weight:700;letter-spacing:.15em">CECIL GESTÃO CONDOMINIAL</div><h2 id="cg-title" style="font-size:26px;font-weight:800">Acesso ao sistema</h2></div><button id="cg-close" class="cg-btn" type="button">Fechar ✕</button></div>
-  <div id="cg-login" class="cg-card" style="max-width:480px;margin:24px auto">
-   <p style="margin-bottom:12px">Entre com seu e-mail e senha cadastrados.</p>
-   <label for="cg-email">E-mail</label><input class="cg-input" id="cg-email" type="email" autocomplete="username" required>
-   <label for="cg-password">Senha</label><input class="cg-input" id="cg-password" type="password" autocomplete="current-password" required>
-   <button id="cg-login-btn" class="cg-btn cg-gold" type="button">Entrar</button>
-   <p id="cg-login-msg" role="status" style="margin-top:12px;color:#b91c1c"></p>
-  </div>
-  <div id="cg-app" hidden>
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p id="cg-welcome"></p><button id="cg-logout" class="cg-btn" type="button">Sair</button></div>
-   <div id="cg-admin" hidden>
-    <div class="cg-grid">
-     <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Novo condomínio</h3><label>Nome</label><input id="cg-condo-name" class="cg-input" placeholder="Condomínio São Paulo"><label>Endereço</label><input id="cg-condo-address" class="cg-input" placeholder="Endereço completo"><label>Quantidade de unidades</label><input id="cg-condo-units" class="cg-input" type="number" min="1"><button id="cg-create-condo" class="cg-btn cg-gold" type="button">Cadastrar condomínio</button></section>
-     <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Cadastrar morador</h3><label>Condomínio</label><select id="cg-res-condo" class="cg-input"></select><label>Nome completo</label><input id="cg-res-name" class="cg-input"><label>Unidade / apartamento</label><input id="cg-res-unit" class="cg-input"><label>E-mail de acesso</label><input id="cg-res-email" class="cg-input" type="email"><label>Senha inicial</label><input id="cg-res-pass" class="cg-input" type="password" minlength="6"><button id="cg-create-resident" class="cg-btn cg-gold" type="button">Criar acesso do morador</button></section>
-    </div>
-    <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Condomínios cadastrados</h3><div id="cg-condo-list">Carregando...</div></section>
-    <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Publicar documento para moradores</h3><div class="cg-grid"><div><label>Condomínio</label><select id="cg-doc-condo" class="cg-input"></select></div><div><label>Título</label><input id="cg-doc-title" class="cg-input" placeholder="Ata de assembleia"></div><div><label>Link do documento (PDF/Drive)</label><input id="cg-doc-url" class="cg-input" type="url" placeholder="https://..."></div></div><button id="cg-create-doc" class="cg-btn cg-gold" type="button">Publicar documento</button></section>
-    <section class="cg-card"><h3 style="font-weight:800;font-size:18px">Lançamento financeiro (controle básico)</h3><div class="cg-grid"><div><label>Condomínio</label><select id="cg-fin-condo" class="cg-input"></select></div><div><label>Tipo</label><select id="cg-fin-type" class="cg-input"><option value="despesa">Conta a pagar</option><option value="receita">Conta a receber</option></select></div><div><label>Descrição</label><input id="cg-fin-desc" class="cg-input"></div><div><label>Valor (R$)</label><input id="cg-fin-value" class="cg-input" type="number" min="0.01" step="0.01"></div><div><label>Vencimento</label><input id="cg-fin-date" class="cg-input" type="date"></div></div><button id="cg-create-fin" class="cg-btn cg-gold" type="button">Salvar lançamento</button></section>
-   </div>
-   <div id="cg-resident" hidden><section class="cg-card"><h3 style="font-weight:800;font-size:20px">Documentos do condomínio</h3><div id="cg-res-docs">Carregando...</div></section><section class="cg-card"><h3 style="font-weight:800;font-size:18px">Meus dados de acesso</h3><p id="cg-res-info"></p></section></div>
-   <p id="cg-app-msg" role="status" style="margin-top:12px;color:#166534"></p>
-  </div>
- </div>
-</div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, query, where, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBKtyx-bWJkqnX9p5qoBFAv5JyG-dclGmk",authDomain:"cecil-gestao.firebaseapp.com",projectId:"cecil-gestao",storageBucket:"cecil-gestao.firebasestorage.app",messagingSenderId:"813729036974",appId:"1:813729036974:web:a5a8e2819030e374c38b3f",measurementId:"G-SCG98NJ4KS"};
-const ADMIN_UID="Uhw1GcN9xfVpS1iqywY2zlY6Emg2";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id), modal=$("cg-modal");
-const msg=(s,err=false)=>{ $("cg-app-msg").textContent=s;$("cg-app-msg").style.color=err?"#b91c1c":"#166534"; };
-$("cg-access").addEventListener("click",()=>modal.classList.add("open"));
-$("cg-close").addEventListener("click",()=>modal.classList.remove("open"));
-$("cg-login-btn").addEventListener("click",async()=>{ $("cg-login-msg").textContent="";try{await signInWithEmailAndPassword(auth,$("cg-email").value.trim(),$("cg-password").value);$("cg-password").value="";}catch(e){$("cg-login-msg").textContent=humanError(e);}});
-$("cg-logout").addEventListener("click",()=>signOut(auth));
-function humanError(e){const m={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/too-many-requests":"Muitas tentativas. Aguarde e tente novamente.","auth/network-request-failed":"Falha de conexão. Verifique a internet."};return m[e.code]||"Não foi possível concluir. "+(e.message||"");}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function loadCondos(){const snap=await getDocs(collection(db,"condominios"));const rows=snap.docs.map(d=>({id:d.id,...d.data()}));const opts=rows.map(c=>'<option value="'+safe(c.id)+'">'+safe(c.nome)+'</option>').join("");["cg-res-condo","cg-doc-condo","cg-fin-condo"].forEach(id=>$(id).innerHTML=opts||'<option value="">Cadastre um condomínio primeiro</option>');$("cg-condo-list").innerHTML=rows.length?rows.map(c=>'<div style="padding:9px;border-bottom:1px solid #e2e8f0"><b>'+safe(c.nome)+'</b> — '+safe(c.endereco||"Endereço não informado")+' — '+safe(c.unidades||"")+' unidades</div>').join(""):"Nenhum condomínio cadastrado.";return rows;}
-async function loadResidentDocs(condoId){const q=query(collection(db,"documentos"),where("condominioId","==",condoId),where("visibilidade","==","moradores"));const snap=await getDocs(q);$("cg-res-docs").innerHTML=snap.empty?"Nenhum documento publicado.":snap.docs.map(d=>{const x=d.data();return '<p style="padding:9px;border-bottom:1px solid #e2e8f0"><a target="_blank" rel="noopener noreferrer" href="'+safe(x.url)+'" style="color:#9a762f;text-decoration:underline;font-weight:700">'+safe(x.titulo)+'</a></p>';}).join("");}
-onAuthStateChanged(auth,async user=>{if(!user){$("cg-login").hidden=false;$("cg-app").hidden=true;return;}$("cg-login").hidden=true;$("cg-app").hidden=false;const isAdmin=user.uid===ADMIN_UID;$("cg-welcome").textContent="Conectado: "+user.email+ (isAdmin?" — Administrador Geral / Síndico Profissional":"");$("cg-admin").hidden=!isAdmin;$("cg-resident").hidden=isAdmin;try{if(isAdmin){await loadCondos();}else{const p=await getDoc(doc(db,"usuarios",user.uid));if(!p.exists())throw new Error("Seu acesso ainda não foi vinculado a um condomínio. Entre em contato com a administração.");const u=p.data();$("cg-res-info").textContent=(u.nome||"Morador")+" — Unidade "+(u.unidade||"não informada");await loadResidentDocs(u.condominioId);}}catch(e){msg(humanError(e),true);}});
-$("cg-create-condo").addEventListener("click",async()=>{try{const nome=$("cg-condo-name").value.trim();if(!nome)throw new Error("Informe o nome do condomínio.");const ref=await addDoc(collection(db,"condominios"),{nome,endereco:$("cg-condo-address").value.trim(),unidades:Number($("cg-condo-units").value)||0,ativo:true,criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-condo-name").value="";$("cg-condo-address").value="";$("cg-condo-units").value="";await loadCondos();msg("Condomínio cadastrado: "+nome+" ("+ref.id+").");}catch(e){msg(humanError(e),true);}});
-$("cg-create-resident").addEventListener("click",async()=>{try{const email=$("cg-res-email").value.trim(),password=$("cg-res-pass").value,condominioId=$("cg-res-condo").value,nome=$("cg-res-name").value.trim();if(!email||password.length<6||!condominioId||!nome)throw new Error("Preencha nome, condomínio, e-mail e senha com pelo menos 6 caracteres.");const response=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+firebaseConfig.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,returnSecureToken:false})});const result=await response.json();if(!response.ok)throw new Error(result.error?.message||"Não foi possível criar o usuário.");await setDoc(doc(db,"usuarios",result.localId),{nome,email,unidade:$("cg-res-unit").value.trim(),condominioId,perfil:"morador",ativo:true,criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-res-name").value="";$("cg-res-unit").value="";$("cg-res-email").value="";$("cg-res-pass").value="";msg("Acesso criado para "+nome+". Entregue a senha inicial ao morador por canal privado.");}catch(e){msg(humanError(e),true);}});
-$("cg-create-doc").addEventListener("click",async()=>{try{const condominioId=$("cg-doc-condo").value,titulo=$("cg-doc-title").value.trim(),url=$("cg-doc-url").value.trim();if(!condominioId||!titulo||!/^https:\/\//i.test(url))throw new Error("Informe condomínio, título e um link HTTPS válido.");await addDoc(collection(db,"documentos"),{condominioId,titulo,url,visibilidade:"moradores",criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-doc-title").value="";$("cg-doc-url").value="";msg("Documento publicado para os moradores.");}catch(e){msg(humanError(e),true);}});
-$("cg-create-fin").addEventListener("click",async()=>{try{const condominioId=$("cg-fin-condo").value,descricao=$("cg-fin-desc").value.trim(),valor=Number($("cg-fin-value").value),vencimento=$("cg-fin-date").value,tipo=$("cg-fin-type").value;if(!condominioId||!descricao||!(valor>0)||!vencimento)throw new Error("Preencha todos os dados do lançamento.");await addDoc(collection(db,"lancamentos"),{condominioId,descricao,valor,tipo,vencimento,status:"aberto",criadoEm:serverTimestamp(),criadoPor:auth.currentUser.uid});$("cg-fin-desc").value="";$("cg-fin-value").value="";$("cg-fin-date").value="";msg("Lançamento financeiro salvo.");}catch(e){msg(humanError(e),true);}});
-</script>
-
 </body>
 </html>
