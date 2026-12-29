@@ -80,7 +80,7 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 py-2.5 sm:flex sm:items-center sm:justify-between sm:py-0 sm:h-20 sm:gap-4">
 
-                <!-- 1. Brasão (oculto no celular, visível no PC) + Título -->
+                <!-- 1. Brasão + Título -->
                 <a href="index.html" class="flex items-center gap-3 group focus:outline-none min-w-0">
                     <div class="hidden sm:flex relative w-11 h-11 shrink-0 items-center justify-center">
                         <img
@@ -120,13 +120,13 @@
                     </div>
                 </a>
 
-                <!-- 2. Nome e Perfil (abaixo do título no celular; alinhado à direita no PC) -->
+                <!-- 2. Nome e Perfil -->
                 <div id="header-user-info" class="hidden col-start-1 row-start-2 flex-col items-start text-left pt-1 border-t border-gold/20 sm:border-t-0 sm:pt-0 sm:ml-auto sm:items-end sm:text-right min-w-0">
                     <span id="header-user-name" class="text-xs sm:text-sm font-semibold text-white leading-tight truncate max-w-full"></span>
                     <span id="header-user-role" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gold-light"></span>
                 </div>
 
-                <!-- 3. Botões: Sair embaixo de Voltar ao Site no celular; lado a lado no PC -->
+                <!-- 3. Botões -->
                 <div class="col-start-2 row-start-1 row-span-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-3 shrink-0">
                     <a href="index.html" class="inline-flex items-center justify-center gap-1 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-gold/40 text-[11px] sm:text-sm font-medium text-slate-200 hover:text-gold-light hover:border-gold transition-colors whitespace-nowrap">
                         <span>← Voltar ao Site</span>
@@ -378,7 +378,7 @@
                             </div>
                             <div>
                                 <label for="condo-unidades" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Qtd. Unidades</label>
-                                <input type="number" id="condo-unidades" min="1" placeholder="Ex.: 60" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
+                                <input type="number" id="condo-unidades" min="1" placeholder="Ex.: 68" class="w-full rounded-xl border border-slate-300 bg-surface px-4 py-3 text-sm text-navy focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none">
                             </div>
                         </div>
                         <div>
@@ -569,7 +569,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                     <div>
                         <h2 class="font-serif text-xl font-bold text-navy">Usuários e Acessos</h2>
-                        <p class="text-xs text-slate-500 mt-1">Solicitações pendentes aparecem no topo. Aprove, bloqueie ou altere o perfil de cada usuário.</p>
+                        <p class="text-xs text-slate-500 mt-1">Solicitações pendentes aparecem no topo. Aprove, bloqueie, altere o perfil ou exclua cada usuário.</p>
                     </div>
                     <span id="count-usuarios" class="text-xs font-semibold text-gold-dark uppercase">0 usuários</span>
                 </div>
@@ -647,7 +647,7 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL DE CONFIRMAÇÃO (SUBSTITUI CONFIRM() NATIVO)                     -->
+    <!-- MODAL DE CONFIRMAÇÃO                                                  -->
     <!-- ===================================================================== -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6">
@@ -665,7 +665,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST — SUBSTITUI ALERT() NATIVO)              -->
+    <!-- NOTIFICAÇÃO FLUTUANTE (TOAST)                                         -->
     <!-- ===================================================================== -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="bg-navy text-white border border-gold/60 rounded-xl shadow-2xl px-5 py-3.5 flex items-center gap-3">
@@ -700,7 +700,7 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Configuração oficial do Firebase (Projeto cecil-gestao — mantido para não quebrar o banco)
+        // Configuração oficial do Firebase (Projeto cecil-gestao)
         const firebaseConfig = {
             apiKey: "AIzaSyBKtyx-bWJkqnX9p5qoBFAv5JyG-dclGmk",
             authDomain: "cecil-gestao.firebaseapp.com",
@@ -724,11 +724,14 @@
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == 'cecilgestaocondominial@gmail.com';
+      return request.auth != null && (
+        request.auth.token.email == 'cecilgestaocondominial@gmail.com' ||
+        get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.perfil == 'admin'
+      );
     }
     match /condominios/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write, delete: if isAdmin();
     }
     match /usuarios/{userId} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == userId);
@@ -737,15 +740,15 @@ service cloud.firestore {
     }
     match /documentos/{docId} {
       allow read: if request.auth != null;
-      allow write: if isAdmin();
+      allow write, delete: if isAdmin();
     }
     match /notas_fiscais/{docId} {
       allow read: if request.auth != null;
-      allow write: if isAdmin();
+      allow write, delete: if isAdmin();
     }
     match /fornecedores/{docId} {
       allow read: if request.auth != null;
-      allow write: if isAdmin();
+      allow write, delete: if isAdmin();
     }
   }
 }`;
@@ -767,7 +770,7 @@ service cloud.firestore {
         };
 
         // =====================================================================
-        // UTILITÁRIOS DE UI (TOAST, BANNER DE ERRO, COPIAR REGRAS, VIEWS)
+        // UTILITÁRIOS DE UI
         // =====================================================================
         let toastTimer = null;
         function showToast(message, type = "info") {
@@ -800,7 +803,6 @@ service cloud.firestore {
 
         document.getElementById("btn-close-error").addEventListener("click", hideErrorBanner);
 
-        // Copiar Regras do Firestore usando execCommand('copy') (compatível com iframes)
         document.getElementById("btn-copy-rules").addEventListener("click", () => {
             const textarea = document.createElement("textarea");
             textarea.value = FIRESTORE_RULES_SNIPPET;
@@ -928,7 +930,7 @@ service cloud.firestore {
         }
 
         // =====================================================================
-        // LEITURA INDIVIDUAL COM TRY/CATCH DE TODAS AS COLEÇÕES
+        // LEITURA DAS COLEÇÕES
         // =====================================================================
         async function loadCondominios() {
             try {
@@ -1031,7 +1033,7 @@ service cloud.firestore {
         }
 
         // =====================================================================
-        // CARDS REUTILIZÁVEIS (DOCUMENTOS, NFs, FORNECEDORES)
+        // CARDS COM BOTÃO "EXCLUIR" BEM VISÍVEL
         // =====================================================================
         function renderDocumentCard(docItem, { showCondo = false, allowDelete = false } = {}) {
             const isMoradorVisible = CATEGORIAS_MORADOR.includes(docItem.categoria);
@@ -1055,13 +1057,13 @@ service cloud.firestore {
                         <div class="font-bold text-navy text-sm sm:text-base">${escapeHtml(docItem.titulo)}</div>
                         ${docItem.observacao ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(docItem.observacao)}</p>` : ""}
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
                         <a href="${escapeHtml(docItem.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy hover:bg-navy-light text-gold-light text-xs font-semibold transition-colors">
                             Abrir Documento →
                         </a>
                         ${allowDelete ? `
-                            <button type="button" data-delete-doc="${docItem.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors" title="Excluir documento">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <button type="button" data-delete-doc="${docItem.id}" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-sm">
+                                Excluir
                             </button>
                         ` : ""}
                     </div>
@@ -1081,14 +1083,14 @@ service cloud.firestore {
                         <div class="font-bold text-navy text-sm sm:text-base">${escapeHtml(nf.fornecedor)}</div>
                         <div class="text-xs text-slate-600">${escapeHtml(nf.descricao)}</div>
                     </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <div class="text-right">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="text-right mr-1">
                             <div class="font-serif text-lg font-bold text-navy">${formatBRL(nf.valor)}</div>
                         </div>
                         ${nf.url ? `<a href="${escapeHtml(nf.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-navy hover:bg-navy-light text-gold-light text-xs font-semibold">Comprovante →</a>` : ""}
                         ${allowDelete ? `
-                            <button type="button" data-delete-nf="${nf.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200" title="Excluir NF">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <button type="button" data-delete-nf="${nf.id}" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-sm">
+                                Excluir
                             </button>
                         ` : ""}
                     </div>
@@ -1111,11 +1113,11 @@ service cloud.firestore {
                         <div class="text-xs text-slate-600 font-medium">Tel/WhatsApp: ${escapeHtml(forn.telefone)}</div>
                         ${forn.observacoes ? `<p class="text-xs text-slate-500">${escapeHtml(forn.observacoes)}</p>` : ""}
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        ${digits ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">WhatsApp</a>` : ""}
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        ${digits ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">WhatsApp</a>` : ""}
                         ${allowDelete ? `
-                            <button type="button" data-delete-forn="${forn.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200" title="Excluir fornecedor">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            <button type="button" data-delete-forn="${forn.id}" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-sm">
+                                Excluir
                             </button>
                         ` : ""}
                     </div>
@@ -1145,7 +1147,7 @@ service cloud.firestore {
             const condosEl = document.getElementById("admin-condos-list");
             condosEl.innerHTML = state.condominios.length
                 ? state.condominios.map((c) => `
-                    <div class="p-4 rounded-xl bg-surface border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="p-4 rounded-xl bg-surface border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <div class="font-bold text-navy">${escapeHtml(c.nome)}</div>
                             <div class="text-xs text-slate-500">
@@ -1154,12 +1156,12 @@ service cloud.firestore {
                                 ${c.endereco ? ` &bull; ${escapeHtml(c.endereco)}` : ""}
                             </div>
                         </div>
-                        <button type="button" data-delete-condo="${c.id}" class="p-2 rounded-lg text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200" title="Excluir condomínio">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        <button type="button" data-delete-condo="${c.id}" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-sm">
+                            Excluir
                         </button>
                     </div>
                 `).join("")
-                : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum condomínio cadastrado ainda. Use o botão acima para cadastrar o Residencial San Paul.</p>`;
+                : `<p class="text-sm text-slate-500 py-4 text-center">Nenhum condomínio cadastrado ainda.</p>`;
 
             renderAdminDocsList();
             renderAdminNFsList();
@@ -1216,8 +1218,12 @@ service cloud.firestore {
                                     Aprovar
                                 </button>
 
-                                <button type="button" data-set-status="${u.id}" data-status-val="bloqueado" class="px-3 py-2 rounded-lg bg-red-100 hover:bg-red-200 text-red-800 text-xs font-bold transition-colors">
+                                <button type="button" data-set-status="${u.id}" data-status-val="bloqueado" class="px-3 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors">
                                     Bloquear
+                                </button>
+
+                                <button type="button" data-delete-user="${u.id}" class="px-3 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors shadow-sm">
+                                    Excluir
                                 </button>
                             </div>
                         </div>
@@ -1254,7 +1260,7 @@ service cloud.firestore {
         }
 
         // =====================================================================
-        // RENDERIZAÇÃO DA VISÃO DE MEMBROS (#member-view)
+        // RENDERIZAÇÃO DA VISÃO DE MEMBROS
         // =====================================================================
         function renderMemberView() {
             const profile = state.currentProfile;
@@ -1353,7 +1359,7 @@ service cloud.firestore {
         }
 
         // =====================================================================
-        // FLUXO CRÍTICO DE LOGIN
+        // FLUXO DE AUTENTICAÇÃO (COM SUPORTE A MÚLTIPLOS ADMINS)
         // =====================================================================
         onAuthStateChanged(auth, async (user) => {
             const btnLogout = document.getElementById("btn-logout");
@@ -1377,6 +1383,7 @@ service cloud.firestore {
             btnLogout.classList.remove("hidden");
             headerUserInfo.classList.remove("hidden");
 
+            // Admin principal (por e-mail)
             if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
                 state.currentProfile = { nome: "Almeida Prado", email: user.email, perfil: "admin", status: "aprovado" };
                 document.getElementById("header-user-name").textContent = "Almeida Prado — Administrador";
@@ -1394,6 +1401,7 @@ service cloud.firestore {
                 return;
             }
 
+            // Demais usuários: busca perfil no Firestore
             showView("view-loading");
             let userData = null;
             try {
@@ -1415,6 +1423,7 @@ service cloud.firestore {
             document.getElementById("header-user-name").textContent = state.currentProfile.nome || user.email;
             document.getElementById("header-user-role").textContent = formatPerfilLabel(perfil);
 
+            // Se ainda não aprovado -> tela Cadastro em Análise
             if (!userData || status !== "aprovado") {
                 document.getElementById("pending-user-summary").innerHTML = `
                     <div><strong class="text-navy">Nome:</strong> ${escapeHtml(state.currentProfile.nome || "-")}</div>
@@ -1427,6 +1436,21 @@ service cloud.firestore {
                 return;
             }
 
+            // Admin adicional (promovido via Firestore)
+            if (perfil === "admin") {
+                showView("admin-view");
+                await Promise.all([
+                    loadCondominios(),
+                    loadDocumentos(),
+                    loadNotasFiscais(),
+                    loadFornecedores(),
+                    loadUsuarios()
+                ]);
+                renderAdminDashboard();
+                return;
+            }
+
+            // Membros aprovados (advogado, conselheiro ou morador)
             showView("member-view");
             await loadCondominios();
             await loadDocumentos();
@@ -1438,7 +1462,7 @@ service cloud.firestore {
         });
 
         // =====================================================================
-        // EVENTOS DE LOGIN, SOLICITAR ACESSO, ESQUECI SENHA E LOGOUT
+        // EVENTOS DE LOGIN, CADASTRO E LOGOUT
         // =====================================================================
         const tabLogin = document.getElementById("auth-tab-login");
         const tabRegister = document.getElementById("auth-tab-register");
@@ -1576,7 +1600,7 @@ service cloud.firestore {
                     nome: "Residencial San Paul",
                     cidade: "Jacareí - SP",
                     endereco: "Jacareí - SP",
-                    unidades: 60,
+                    unidades: 68,
                     criadoEm: serverTimestamp()
                 });
                 await loadCondominios();
@@ -1726,6 +1750,7 @@ service cloud.firestore {
         document.getElementById("admin-nf-filter").addEventListener("change", renderAdminNFsList);
         document.getElementById("member-condo-filter").addEventListener("change", renderMemberView);
 
+        // Delegação de eventos no Painel Admin (Exclusões, Aprovação, Bloqueio e Salvar Perfil)
         document.getElementById("admin-view").addEventListener("click", async (e) => {
             const delCondoBtn = e.target.closest("[data-delete-condo]");
             if (delCondoBtn) {
@@ -1814,6 +1839,21 @@ service cloud.firestore {
                     showToast(nextStatus === "aprovado" ? "Acesso aprovado com sucesso!" : "Acesso bloqueado.", "success");
                 } catch (err) {
                     handleFirestoreError(err, "atualizar o status do usuário");
+                }
+                return;
+            }
+
+            const delUserBtn = e.target.closest("[data-delete-user]");
+            if (delUserBtn) {
+                const ok = await askConfirm("Excluir Usuário", "Deseja remover este usuário da lista de acessos?");
+                if (!ok) return;
+                try {
+                    await deleteDoc(doc(db, "usuarios", delUserBtn.dataset.deleteUser));
+                    await loadUsuarios();
+                    renderAdminDashboard();
+                    showToast("Usuário excluído da lista.", "info");
+                } catch (err) {
+                    handleFirestoreError(err, "excluir o usuário");
                 }
             }
         });
